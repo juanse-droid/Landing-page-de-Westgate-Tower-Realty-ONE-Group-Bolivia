@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westgate Tower</title>
+<meta name="description" content="Westgate Tower: departamentos de 2 dormitorios frente a la EXPOCRUZ, Av. Roca y Coronado, Santa Cruz de la Sierra. Comercializa Realty ONE Group Bolivia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed luxury real-estate brochure
+   IDEA the printed sales folder of a tower: gold-foil on black, marble-cream inner pages
+   PICTURE full-bleed aerial of the real tower; an interactive floor plate of the typical floor
+   COLOUR black-teal ground #0c1214, cream #f4efe6, ONE gold #c9a35a, whatsapp green only on its button
+   TYPE Marcellus (roman capitals like the Westgate wordmark) + Inter
+   LAYOUT laptop: picture full bleed, title in its lower-left corner, figures in a strip; phone: tall tower photo, title, figures, buttons */
+:root{color-scheme:dark;--ink:#0c1214;--ink2:#141d20;--line:#ffffff22;--cream:#f4efe6;--paper:#fbf8f2;--gold:#c9a35a;--gold2:#e6c88f;--txt:#17201f;--mut:#5d6766;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ink);color:#f3f1ec;font:16px/1.6 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px)}
+.wrap{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
+.band{padding-block:clamp(56px,8vw,110px)}
+.light{background:var(--cream);color:var(--txt)}.paper{background:var(--paper);color:var(--txt)}
+.lead{font-size:17px;max-width:62ch;opacity:.86}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--gold);color:#111;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--gold);cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 24px #c9a35a40}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn.ghost:hover{background:#ffffff14}
+.light .btn.ghost:hover,.paper .btn.ghost:hover{background:#0000000d}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#06321a}.btn.wa:hover{background:#3ee07b;box-shadow:0 10px 24px #25d36640}
+.ic{width:20px;height:20px;flex:none}
+.rv.in{animation:rise .9s cubic-bezier(.2,.8,.2,1.06) both}@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,box-shadow .3s}
+.nav.solid{background:#0c1214ee;backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:block;height:46px;width:auto;border-radius:4px}
+.links{display:flex;gap:26px;font-size:14px}.links a{text-decoration:none;opacity:.85;padding:8px 0;border-bottom:1px solid transparent}.links a:hover,.links a.on{opacity:1;border-color:var(--gold)}
+.nav .btn{min-height:42px;font-size:14px}
+.prog{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);width:0}
+@media(max-width:900px){.links{display:none}}
+@media(max-width:460px){.logo{height:38px}.nav .btn span{display:none}.nav .btn{padding:0 14px}}
+</style>
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a href="#inicio" aria-label="Realty ONE Group Bolivia, inicio"><img class="logo" src="assets/logo-rog-bolivia.png" alt="Realty ONE Group Bolivia"></a>
+  <nav class="links" aria-label="Secciones"><a href="#proyecto">Proyecto</a><a href="#departamentos">Departamentos</a><a href="#planta">Planta</a><a href="#amenidades">Amenidades</a><a href="#pago">Formas de pago</a><a href="#ubicacion">Ubicación</a></nav>
+  <a class="btn wa" data-msg="Hola, quiero información de Westgate Tower" href="https://wa.me/59177091191"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg><span>Consultar</span></a>
+ </div>
+ <div class="prog" id="prog"></div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3z"/></symbol></svg>
+
+<style>
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;overflow:hidden;background:#0c1214}
+.hero .bg{position:absolute;inset:-6% 0 0;background:url('assets/hero.jpg') 34% 45%/cover no-repeat;will-change:transform}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1214f2 0%,#0c1214b3 38%,#0c121400 70%),linear-gradient(0deg,#0c1214 0%,#0c121400 45%)}
+.hero .wrap{position:relative;z-index:2;padding:140px 0 44px}
+.wg{width:min(230px,52vw);opacity:.95;margin-bottom:22px}
+.hero h1{font-size:clamp(46px,7vw,92px);line-height:.98;max-width:12ch}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:20px 0 28px;color:#ece7dd}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid #ffffff40}
+.figs div{padding:18px 16px 0 0}.figs b{display:block;font:400 clamp(26px,3vw,38px)/1 Marcellus,Georgia,serif;color:#fff;white-space:nowrap}.figs span{font-size:13px;color:#d9d2c4}
+@media(max-width:760px){.hero .bg{background-image:url('assets/hero-m.jpg');background-position:center 20%}.hero:after{background:linear-gradient(0deg,#0c1214 8%,#0c1214cc 45%,#0c121430 80%)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main id="inicio">
+<section class="hero">
+ <div class="bg" id="hbg" role="img" aria-label="Vista aérea de Westgate Tower, imagen ilustrativa"></div>
+ <div class="wrap">
+  <img class="wg" src="assets/westgate-white.png" alt="Westgate Tower">
+  <h1>Viví la ciudad desde arriba</h1>
+  <p>Departamentos de 2 dormitorios frente a la EXPOCRUZ, sobre la Av. Roca y Coronado, con piscina panorámica y club privado en el piso 4.</p>
+  <div class="ctas">
+   <a class="btn wa" data-msg="Hola, quiero conocer Westgate Tower" href="https://wa.me/59177091191"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Hablar con un asesor</a>
+   <a class="btn ghost" href="#departamentos">Ver departamentos</a>
+  </div>
+  <div class="figs">
+   <div><b data-count="152">152</b><span>departamentos</span></div>
+   <div><b data-count="17">17</b><span>plantas + planta baja</span></div>
+   <div><b>Sept. 2028</b><span>entrega prevista</span></div>
+   <div><b>Bs 25.000</b><span>para reservar</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);align-items:center}
+.vid{position:relative;justify-self:center;width:min(360px,100%)}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:26px;box-shadow:0 30px 60px #0007,0 0 0 1px #ffffff22;background:#000}
+.vid button{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#0c1214cc;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px;margin:30px 0}
+.pts div{border-top:1px solid var(--line);padding-top:12px}.pts b{display:block;color:var(--gold2);font-weight:600;margin-bottom:2px}.pts span{font-size:15px;color:#cfd3d2}
+@media(max-width:820px){.intro{grid-template-columns:1fr}.pts{grid-template-columns:1fr}}
+</style>
+<section class="band" id="proyecto">
+ <div class="wrap intro">
+  <div class="rv">
+   <h2>Un edificio pensado para vivir mejor el día a día</h2>
+   <p class="lead">Westgate Tower es el tercer proyecto de Westgate S.R.L.: arquitectura contemporánea, acceso con reconocimiento facial y departamentos que se entregan equipados, listos para mudarse.</p>
+   <div class="pts">
+    <div><b>Aprobado por el municipio</b><span>Resolución Técnica Administrativa D.R.U. 0075/2026.</span></div>
+    <div><b>Contrato certificado</b><span>Registrado ante el Ministerio de Desarrollo Productivo como libre de cláusulas abusivas.</span></div>
+    <div><b>Seguridad en cada acceso</b><span>Reconocimiento facial en ascensores y gradas, chapa digital y CCTV.</span></div>
+    <div><b>Dos ascensores</b><span>De última generación, para 13 pasajeros cada uno.</span></div>
+   </div>
+   <a class="btn" href="https://westgate-tower.ruumap.com/">Recorrido inmersivo 360°</a>
+  </div>
+  <div class="vid rv">
+   <video id="film" src="media/westgate-edit.mp4" poster="media/westgate-edit-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+   <button id="snd" type="button" aria-pressed="false">Activar sonido</button>
+  </div>
+ </div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}
+.tab{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #17201f40;background:transparent;color:var(--txt);font:600 15px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.tab[aria-selected=true]{background:var(--txt);color:var(--cream);border-color:var(--txt)}
+.unit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ux{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 20px 50px #17201f1f}
+.ux img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:opacity .4s}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:#ddd;aspect-ratio:4/3}
+.thumbs button[aria-pressed=true]{border-color:var(--gold)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:#c9a35a2b;color:#7a5a24;margin-bottom:12px}
+.badge.soft{background:#17201f12;color:#4a5352}
+.area{font:400 clamp(44px,6vw,72px)/1 Marcellus,Georgia,serif;margin:6px 0 4px;white-space:nowrap}
+.feat{list-style:none;padding:0;margin:20px 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-size:15px}.feat li:before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.mut{color:var(--mut);font-size:14px}
+@media(max-width:860px){.unit{grid-template-columns:1fr}}
+@media(max-width:420px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="band light" id="departamentos">
+ <div class="wrap">
+  <h2 class="rv">Elegí tu departamento</h2>
+  <p class="lead rv">Los de 2 dormitorios tienen 3 baños (2 en suite), vestidor, lavandería y balcón, y se venden con parqueo y baulera.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="unit">
+   <div>
+    <div class="ux"><img id="uimg" src="assets/iso75.jpg" alt=""></div>
+    <div class="thumbs" id="thumbs"></div>
+   </div>
+   <div id="uinfo" aria-live="polite"></div>
+  </div>
+  <p class="mut" style="margin-top:22px">Imágenes ilustrativas. Disponibilidad al 3 de diciembre de 2026; confirmala con un asesor antes de reservar.</p>
+ </div>
+</section>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,50px);align-items:center}
+.plate{background:#fff;border-radius:22px;padding:clamp(12px,2vw,22px);box-shadow:0 20px 50px #17201f17}
+.plate svg{width:100%;height:auto;display:block}
+.cell{cursor:pointer;transition:fill .3s}.cell:hover{filter:brightness(.97)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:14px}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.pinfo{border-left:2px solid var(--gold);padding-left:20px}
+.pinfo .area{font-size:clamp(40px,5vw,60px)}
+@media(max-width:860px){.plan{grid-template-columns:1fr}}
+</style>
+<section class="band paper" id="planta">
+ <div class="wrap">
+  <h2 class="rv">8 de cada 12 departamentos por piso son de 2 dormitorios</h2>
+  <p class="lead rv">Planta tipo de los pisos 5 al 16. Tocá un departamento para ver su modelo.</p>
+  <div class="plan" style="margin-top:30px">
+   <div class="plate rv"><svg id="psvg" viewBox="0 0 1000 560" role="img" aria-label="Planta tipo con 12 departamentos"></svg>
+    <div class="legend"><span><i style="background:#c9a35a"></i>2 dormitorios esquina, 79,90 m²</span><span><i style="background:#e6cfa3"></i>2 dormitorios, 75,20 m²</span><span><i style="background:#e7e3db"></i>1 dormitorio y monoambiente</span></div>
+   </div>
+   <div class="pinfo" id="pinfo" aria-live="polite"></div>
+  </div>
+  <p class="mut" style="margin-top:18px">Esquema referencial de la planta tipo.</p>
+ </div>
+</section>
+
+<style>
+.am-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff55;background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:background .25s}.arrows button:hover{background:#ffffff1a}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 0 10px;scrollbar-width:thin;scrollbar-color:#c9a35a transparent}
+.car figure{flex:0 0 min(420px,82%);margin:0;scroll-snap-align:start;position:relative;border-radius:20px;overflow:hidden;background:#000}
+.car img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s}
+.car figure:hover img{transform:scale(1.05)}
+.car figcaption{position:absolute;inset:auto 0 0;padding:60px 20px 18px;background:linear-gradient(0deg,#000c,#0000)}.car figcaption b{display:block;font:400 24px Marcellus,Georgia,serif}.car figcaption span{font-size:14px;color:#ddd}
+.alist{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.alist span{padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:#d8dcdb}
+</style>
+<section class="band" id="amenidades">
+ <div class="wrap">
+  <div class="am-head"><div><h2 class="rv">Tu club privado, en el piso 4</h2><p class="lead rv">Todo para descansar, trabajar y recibir, sin salir del edificio.</p></div>
+   <div class="arrows"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div></div>
+  <div class="car" id="car" tabindex="0" aria-label="Galería de amenidades"></div>
+  <div class="alist"><span>Piscina panorámica</span><span>Jacuzzi</span><span>Sauna seco</span><span>Sauna a vapor</span><span>Dos churrasqueras</span><span>Cowork equipado</span><span>Salón de usos múltiples</span><span>Terraza</span><span>Billar y futbolín</span><span>Lobby equipado</span></div>
+  <p style="font-size:13px;color:#9aa3a2;margin-top:14px">Imágenes ilustrativas.</p>
+ </div>
+</section>
+
+<style>
+.eq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#17201f1f;border-radius:18px;overflow:hidden;margin-top:30px}
+.eq div{background:var(--cream);padding:22px 20px}.eq b{display:block;font-weight:600;margin-bottom:4px}.eq span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.eq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.eq{grid-template-columns:1fr}}
+</style>
+<section class="band light">
+ <div class="wrap">
+  <h2 class="rv">Se entrega equipado</h2>
+  <p class="lead rv">Acabados y equipamiento del Anexo I del contrato.</p>
+  <div class="eq">
+   <div><b>Aire acondicionado</b><span>Frío / calor instalado en todo el departamento.</span></div>
+   <div><b>Cocina completa</b><span>Mobiliario de diseño, mesón de piedra sinterizada, microondas y extractor.</span></div>
+   <div><b>Porcelanato 60 × 120</b><span>Pisos de alto tráfico en gran formato.</span></div>
+   <div><b>Baños premium</b><span>Box de vidrio templado y espejo retroiluminado touch.</span></div>
+   <div><b>Placa y horno</b><span>2 dormitorios: placa a gas y horno de acero inoxidable.</span></div>
+   <div><b>Chapa digital</b><span>Alta seguridad en la puerta de ingreso.</span></div>
+   <div><b>Intercomunicador</b><span>Con videollamada y pantalla touch.</span></div>
+   <div><b>Luminarias LED</b><span>En todos los ambientes, cielos con cenefas.</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.pay{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0}
+.mode{min-height:96px;padding:14px;border-radius:16px;border:1px solid var(--line);background:#ffffff08;color:#fff;cursor:pointer;text-align:left;font:inherit;transition:border-color .25s,background .25s}
+.mode b{display:block;font:400 30px/1 Marcellus,Georgia,serif;color:var(--gold2)}.mode span{font-size:13px;color:#cfd3d2}
+.mode[aria-pressed=true]{border-color:var(--gold);background:#c9a35a1f}
+.meter{background:#ffffff0d;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.bar{display:flex;height:64px;border-radius:14px;overflow:hidden;margin:18px 0 12px}
+.bar div{display:flex;align-items:center;padding:0 14px;font-weight:700;white-space:nowrap;transition:flex-basis .7s cubic-bezier(.2,.8,.2,1.1)}
+.bar .a{background:var(--gold);color:#111}.bar .b{background:#ffffff1f;color:#fff;justify-content:flex-end}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}.steps li{display:flex;gap:14px;align-items:baseline}.steps b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#c9a35a33;color:var(--gold2);font-size:14px}
+@media(max-width:860px){.pay{grid-template-columns:1fr}}
+@media(max-width:420px){.modes{grid-template-columns:1fr}.mode{min-height:0}}
+</style>
+<section class="band" id="pago">
+ <div class="wrap pay">
+  <div class="rv">
+   <h2>Elegí cómo pagar</h2>
+   <p class="lead">Pagás una parte ahora y el saldo contra entrega del edificio. Al contado obtenés el menor precio por m².</p>
+   <div class="modes" id="modes">
+    <button class="mode" type="button" data-p="100" aria-pressed="false"><b>100%</b><span>Al contado, menor precio por m²</span></button>
+    <button class="mode" type="button" data-p="50" aria-pressed="true"><b>50%</b><span>Inicial y 50% contra entrega</span></button>
+    <button class="mode" type="button" data-p="30" aria-pressed="false"><b>30%</b><span>Inicial y 70% contra entrega</span></button>
+   </div>
+   <a class="btn wa" id="payBtn" data-msg="" href="https://wa.me/59177091191"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Pedir mi cotización</a>
+  </div>
+  <div class="meter rv">
+   <div style="font-size:14px;color:#cfd3d2">Así se reparte el pago</div>
+   <div class="bar"><div class="a" id="ba">50% ahora</div><div class="b" id="bb">50% en la entrega</div></div>
+   <ol class="steps">
+    <li><b>1</b><span><strong>Reservá con Bs 25.000.</strong> Se descuenta de tu pago inicial.</span></li>
+    <li><b>2</b><span><strong id="s2">Completá el 50% inicial</strong> al firmar el contrato de compromiso de compraventa.</span></li>
+    <li><b>3</b><span><strong id="s3">Pagá el 50% restante</strong> contra entrega, prevista para septiembre de 2028. Podés usar crédito bancario.</span></li>
+   </ol>
+   <p style="font-size:13px;color:#9aa3a2;margin:16px 0 0">Precios en dólares, pagaderos en bolivianos al tipo de cambio oficial del día. El precio de cada unidad depende del piso y de la modalidad.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 20px 50px #17201f17}
+.loc .txt{padding:clamp(24px,4vw,50px)}
+.map{position:relative;min-height:380px;background:#efe9de}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:820px){.loc{grid-template-columns:1fr}}
+</style>
+<section class="band light" id="ubicacion">
+ <div class="wrap">
+  <div class="loc rv">
+   <div class="txt">
+    <h2>Frente a la EXPOCRUZ</h2>
+    <p class="lead">Av. Roca y Coronado, entre el 3er y el 4to anillo. Una zona consolidada, con centros empresariales, colegios, comercios y servicios a pocos minutos.</p>
+    <div class="ctas" style="margin-top:24px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Roca+y+Coronado+frente+a+Fexpocruz+Santa+Cruz+de+la+Sierra">Abrir en Google Maps</a><a class="btn ghost" href="https://westgate-tower.ruumap.com/">Ver vistas reales</a></div>
+   </div>
+   <div class="map"><svg id="map" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema de anillos de Santa Cruz con la ubicación entre el 3er y 4to anillo, sobre la Av. Roca y Coronado">
+    <g fill="none" stroke="#c9b48c" stroke-width="2"><circle cx="420" cy="230" r="70"/><circle cx="420" cy="230" r="130"/><circle cx="420" cy="230" r="190" stroke="#c9a35a" stroke-width="3"/><circle cx="420" cy="230" r="255" stroke="#c9a35a" stroke-width="3"/><circle cx="420" cy="230" r="320"/></g>
+    <path d="M420 230 L40 300" stroke="#17201f" stroke-width="5" stroke-linecap="round"/>
+    <g font-family="Inter,sans-serif" font-size="14" fill="#5d6766" style="paint-order:stroke;stroke:#efe9de;stroke-width:4px"><text x="420" y="55">3er anillo</text><text x="300" y="368">4to anillo</text><text x="60" y="328" fill="#17201f" font-weight="700">Av. Roca y Coronado</text></g>
+    <g id="pin" transform="translate(218,267)"><circle r="34" fill="#c9a35a" opacity=".25"><animate attributeName="r" values="14;40;14" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.4s" repeatCount="indefinite"/></circle><path d="M0 0c-10-14-16-22-16-30a16 16 0 1 1 32 0c0 8-6 16-16 30z" fill="#17201f"/><circle cy="-30" r="6" fill="#c9a35a"/></g>
+    <g font-family="Inter,sans-serif"><rect x="150" y="186" width="136" height="34" rx="17" fill="#17201f"/><text x="218" y="208" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">Westgate Tower</text></g>
+   </svg></div>
+  </div>
+  <p class="mut" style="margin-top:14px">Esquema referencial, no a escala.</p>
+ </div>
+</section>
+
+<style>
+.faq{max-width:860px}.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";font-size:26px;color:var(--gold2);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}.faq p{margin:0 0 16px;color:#cfd3d2;max-width:70ch}
+</style>
+<section class="band" id="preguntas">
+ <div class="wrap">
+  <h2 class="rv" style="margin-bottom:20px">Preguntas frecuentes</h2>
+  <div class="faq">
+   <details><summary>¿Cuándo entregan?</summary><p>La entrega está prevista para septiembre de 2028. El contrato contempla una postergación de hasta cinco meses solo por fuerza mayor, con aviso al comprador.</p></details>
+   <details><summary>¿El parqueo y la baulera vienen incluidos?</summary><p>En los departamentos de 2 dormitorios la compra incluye obligatoriamente 1 parqueo (USD 12.000) y 1 baulera (USD 3.000). En monoambientes y 1 dormitorio son opcionales.</p></details>
+   <details><summary>¿Cómo reservo?</summary><p>Con Bs 25.000, que se descuentan de tu pago inicial. Un asesor confirma la unidad disponible y la modalidad, y te envía los datos de pago.</p></details>
+   <details><summary>¿Puedo pagar con crédito bancario?</summary><p>Sí, para el saldo final. Tenés 60 días desde el aviso de entrega para completarlo.</p></details>
+   <details><summary>¿Qué pasa si desisto de la compra?</summary><p>El contrato establece una penalidad del 10% del valor total y la devolución del resto en un plazo máximo de 90 días. La misma penalidad aplica al vendedor si es él quien desiste.</p></details>
+   <details><summary>¿Cuánto serán las expensas?</summary><p>Todavía no están definidas: las fija la administración según su presupuesto. Westgate paga las expensas del edificio durante los primeros 60 días desde la entrega.</p></details>
+   <details><summary>¿Tiene garantía?</summary><p>Sí, un año por defectos ocultos, estructurales o de acabados, desde la entrega del edificio.</p></details>
+  </div>
+ </div>
+</section>
+
+<style>
+.final{position:relative;overflow:hidden;text-align:center;background:#0c1214}
+.final .bg{position:absolute;inset:0;background:url('assets/night.jpg') center/cover;opacity:.35}
+.final .wrap{position:relative}.final h2{max-width:18ch;margin:0 auto 16px}.final p{margin:0 auto 28px;max-width:52ch;color:#d9dcdb}
+.final .ctas{justify-content:center}
+footer{background:#080c0d;color:#aab2b1;font-size:14px;padding:34px 0}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.foot img{height:44px;width:auto;border-radius:4px}
+.float{position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#06321a;display:grid;place-items:center;box-shadow:0 12px 30px #0006;transition:transform .25s}
+.float:hover{transform:scale(1.08)}.float svg{width:30px;height:30px}
+.float:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.6s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+</style>
+<section class="band final">
+ <div class="bg" aria-hidden="true"></div>
+ <div class="wrap">
+  <h2 class="rv">Tu próximo hogar empieza con una conversación</h2>
+  <p>Un asesor de Realty ONE Group Bolivia te muestra las unidades disponibles, te arma la cotización y coordina tu visita.</p>
+  <div class="ctas"><a class="btn wa" data-msg="Hola, quiero ver unidades disponibles y coordinar una visita a Westgate Tower" href="https://wa.me/59177091191"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Escribir por WhatsApp</a><a class="btn ghost" href="https://westgate-tower.ruumap.com/">Recorrido 360°</a></div>
+  <p style="margin-top:22px;font-size:15px">WhatsApp +591 770 91 191</p>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap foot">
+  <img src="assets/logo-rog-bolivia.png" alt="Realty ONE Group Bolivia">
+  <div>Comercialización de Westgate Tower<br>Av. Roca y Coronado, Santa Cruz de la Sierra</div>
+  <div>WhatsApp +591 770 91 191<br>Imágenes ilustrativas. Precios y disponibilidad sujetos a confirmación.</div>
+ </div>
+</footer>
+<a class="float wa" data-msg="Hola, quiero información de Westgate Tower" href="https://wa.me/59177091191" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+{
+const WHATSAPP = "59177091191";
+const units = {
+  "2d80": {tab:"2 dormitorios · 79,90 m²", badge:"Departamento esquina · Unidades disponibles", name:"Modelos 3, 4, 9 y 10", area:"79,90 m²",
+    feat:["2 dormitorios","3 baños, 2 en suite","Vestidor","Living comedor amplio","Cocina con isla","Lavandería","Balcón","Parqueo y baulera incluidos"],
+    note:"La unidad más grande de la planta tipo, en esquina, con más luz y vista.",
+    imgs:[["iso80.jpg","Plano 3D del modelo de 79,90 m²"],["liv80.jpg","Living comedor"],["bed80.jpg","Dormitorio principal"],["bath80.jpg","Baño"]]},
+  "2d75": {tab:"2 dormitorios · 75,20 m²", badge:"Unidades disponibles", name:"Modelos 2, 5, 8 y 11", area:"75,20 m²",
+    feat:["2 dormitorios","3 baños, 2 en suite","Vestidor","Living comedor","Cocina equipada","Lavandería","Balcón","Parqueo y baulera incluidos"],
+    note:"Distribución eficiente, ideal para familia o para invertir.",
+    imgs:[["iso75.jpg","Plano 3D del modelo de 75,20 m²"],["liv75.jpg","Living comedor"],["bed75.jpg","Dormitorio en suite"],["bath75.jpg","Baño"]]},
+  "1d": {tab:"1 dormitorio", badge:"Piso 4 · Consultar disponibilidad", name:"Unidades especiales del piso 4 y modelos 1 y 12", area:"52,50 a 66,80 m²", soft:true,
+    feat:["1 dormitorio","Living comedor","Cocina equipada","Baño completo","Balcón o terraza","Junto a las amenidades (piso 4)"],
+    note:"En el piso 4 quedan unidades de 1 dormitorio de 57 a 59 m², al lado de la piscina y el club.",
+    imgs:[["kit75.jpg","Cocina y living"],["liv75.jpg","Living"],["lobby.jpg","Lobby del edificio"],["pool.jpg","Piscina del piso 4"]]},
+  "mono": {tab:"Monoambiente", badge:"Consultar disponibilidad", name:"Modelos 6 y 7", area:"34 m²", soft:true,
+    feat:["Ambiente integrado","Dormitorio separado por panel de madera","Cocina con barra","Baño con ducha","Balcón"],
+    note:"Formato compacto para inversión o primera vivienda.",
+    imgs:[["kit75.jpg","Cocina"],["cowork.jpg","Cowork del edificio"],["juegos.jpg","Área de juegos"],["churras.jpg","Churrasqueras"]]}
+};
+let cur="2d80", curImg=0, mode=50;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let ref=""; try{const q=new URLSearchParams(location.search); ref=[q.get("utm_source"),q.get("utm_campaign"),q.get("utm_content")].filter(Boolean).join(" / "); if(ref) localStorage.setItem("wt_ref",ref); else ref=localStorage.getItem("wt_ref")||"";}catch(e){}
+const wa=msg=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg+(ref?"\n(Ref: "+ref+")":""));
+function bindWa(root=document){root.querySelectorAll("a.wa[data-msg]").forEach(a=>{if(a.dataset.msg) a.href=wa(a.dataset.msg); a.target="_blank"; a.rel="noopener";});}
+
+function renderUnit(){
+  const u=units[cur];
+  $("#tabs").innerHTML=Object.entries(units).map(([k,v])=>`<button class="tab" role="tab" type="button" data-k="${k}" aria-selected="${k===cur}">${esc(v.tab)}</button>`).join("");
+  $("#thumbs").innerHTML=u.imgs.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===curImg}" aria-label="${esc(m[1])}"><img src="assets/${esc(m[0])}" alt=""></button>`).join("");
+  const img=$("#uimg"); img.style.opacity=0; setTimeout(()=>{img.src="assets/"+u.imgs[curImg][0]; img.alt=u.imgs[curImg][1]; img.style.opacity=1;},180);
+  $("#uinfo").innerHTML=`<span class="badge${u.soft?" soft":""}">${esc(u.badge)}</span><h3 style="font-size:28px">${esc(u.name)}</h3><div class="area">${esc(u.area)}</div><p class="mut" style="margin:0">${esc(u.note)}</p><ul class="feat">${u.feat.map(f=>`<li>${esc(f)}</li>`).join("")}</ul><div class="ctas"><a class="btn wa" data-msg="Hola, quiero cotizar un departamento de ${esc(u.tab)} en Westgate Tower" href="#"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Cotizar este modelo</a><a class="btn ghost" href="#planta">Ver en la planta</a></div>`;
+  bindWa($("#uinfo"));
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab"); if(!b) return; cur=b.dataset.k; curImg=0; renderUnit();});
+$("#thumbs").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; curImg=+b.dataset.i; renderUnit();});
+
+/* floor plate */
+const top=[[10,79.9],[11,75.2],[12,52.5],[1,52.5],[2,75.2],[3,79.9]], bot=[[9,79.9],[8,75.2],[7,34],[6,34],[5,75.2],[4,79.9]];
+const typeOf=a=>a>78?"2d80":a>70?"2d75":a>40?"1d":"mono";
+const fill={"2d80":"#c9a35a","2d75":"#e6cfa3","1d":"#e7e3db","mono":"#e7e3db"};
+let selM=3;
+function drawPlan(){
+  const s=$("#psvg"); let out=`<rect x="10" y="10" width="980" height="540" rx="18" fill="#f6f3ee" stroke="#d9d2c4" stroke-width="2"/>`;
+  const row=(list,y)=>{const tot=list.reduce((a,b)=>a+b[1],0); let x=24; list.forEach(([m,a])=>{const w=952*a/tot, t=typeOf(a), on=m===selM;
+    out+=`<g class="cell" data-m="${m}" data-a="${a}" tabindex="0" role="button" aria-label="Modelo ${m}, ${a.toFixed(2).replace(".",",")} metros cuadrados"><rect x="${x+4}" y="${y}" width="${w-8}" height="210" rx="12" fill="${fill[t]}" stroke="${on?"#17201f":"#cfc6b5"}" stroke-width="${on?4:2}"/>`+
+    `<text x="${x+w/2}" y="${y+96}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${w<110?15:20}" font-weight="700" fill="#17201f">${m}</text>`+
+    (w>=110?`<text x="${x+w/2}" y="${y+124}" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#3d4544">${a.toFixed(2).replace(".",",")} m²</text>`:"")+`</g>`; x+=w;});};
+  row(top,24); row(bot,326);
+  out+=`<rect x="420" y="246" width="160" height="68" rx="10" fill="#e1dbcf"/><text x="500" y="285" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#5d6766">Ascensores</text>`;
+  s.innerHTML=out;
+  const a=[...top,...bot].find(x=>x[0]===selM)[1], t=typeOf(a), u=units[t], af=a.toFixed(2).replace('.',',');
+  $("#pinfo").innerHTML=`<div class="mut">Modelo ${selM}</div><div class="area">${af} m²</div><p style="margin:4px 0 18px">${esc(u.tab)}${t==="2d80"?", esquina":""}. ${esc(u.note)}</p><a class="btn wa" data-msg="Hola, me interesa el modelo ${selM} (${af} m²) de Westgate Tower" href="#"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Consultar este modelo</a>`;
+  bindWa($("#pinfo"));
+}
+const pick=g=>{if(!g) return; selM=+g.dataset.m; drawPlan(); const t=typeOf(+g.dataset.a); if(t!==cur){cur=t;curImg=0;renderUnit();}};
+$("#psvg").addEventListener("click",e=>pick(e.target.closest(".cell")));
+$("#psvg").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e.target.closest(".cell"));}});
+
+/* amenities carousel */
+const am=[["pool.jpg","Piscina panorámica","Borde infinito con vista a la ciudad"],["poolnight.jpg","La piscina de noche","Iluminación cálida para el after office"],["jacuzzi.jpg","Jacuzzi","Parte del Wellness Center"],["sauna.jpg","Sauna seco y a vapor","Relax sin salir de casa"],["churras.jpg","Churrasqueras","Dos, completamente equipadas"],["cowork.jpg","Cowork","Equipado y amoblado"],["juegos.jpg","Área de juegos","Billar, futbolín y descanso"],["lobby.jpg","Lobby","Recepción equipada y decorada"]];
+$("#car").innerHTML=am.map(a=>`<figure><img src="assets/${a[0]}" alt="${esc(a[1])}"><figcaption><b>${esc(a[1])}</b><span>${esc(a[2])}</span></figcaption></figure>`).join("");
+const car=$("#car"); const step=d=>{const f=car.querySelector("figure"); car.scrollBy({left:d*(f.offsetWidth+16),behavior:"smooth"});};
+$("#prev").onclick=()=>step(-1); $("#next").onclick=()=>step(1);
+car.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1); if(e.key==="ArrowLeft")step(-1);});
+
+/* payment */
+function renderPay(){
+  document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===mode));
+  const rest=100-mode;
+  $("#ba").style.flexBasis=mode+"%"; $("#bb").style.flexBasis=rest+"%"; $("#bb").style.display=rest?"flex":"none";
+  $("#ba").textContent=mode===100?"100% al contado":mode+"% ahora"; $("#bb").textContent=rest+"% en la entrega";
+  $("#s2").textContent=mode===100?"Pagá el 100%":"Completá el "+mode+"% inicial";
+  $("#s3").textContent=mode===100?"Sin saldo pendiente:":"Pagá el "+rest+"% restante";
+  $("#payBtn").dataset.msg="Hola, quiero una cotización de Westgate Tower pagando "+(mode===100?"al contado (100%)":"el "+mode+"% inicial y el saldo contra entrega");
+  bindWa($("#payBtn").parentNode);
+}
+$("#modes").addEventListener("click",e=>{const b=e.target.closest(".mode"); if(!b) return; mode=+b.dataset.p; renderPay();});
+
+/* video sound toggle */
+$("#snd").addEventListener("click",()=>{const v=$("#film"); v.muted=!v.muted; if(!v.muted) v.play().catch(()=>{}); $("#snd").textContent=v.muted?"Activar sonido":"Silenciar"; $("#snd").setAttribute("aria-pressed",String(!v.muted));});
+
+/* nav, progress, parallax, reveal, counters */
+const nav=$("#nav"), prog=$("#prog"), hbg=$("#hbg");
+const onScroll=()=>{const y=scrollY, h=document.documentElement.scrollHeight-innerHeight; nav.classList.toggle("solid",y>40); prog.style.width=(h>0?y/h*100:0)+"%"; if(y<innerHeight) hbg.style.transform=`translateY(${y*0.25}px) scale(1.06)`;};
+addEventListener("scroll",onScroll,{passive:true}); onScroll();
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduce && "IntersectionObserver" in window){
+  const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvObs.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll(".rv").forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.style.animationDelay=(i%3)*90+"ms"; rvObs.observe(el);}});
+  document.querySelectorAll("[data-count]").forEach(el=>{const n=+el.dataset.count,t0=performance.now(); const tick=t=>{const k=Math.min(1,(t-t0)/1400); el.textContent=Math.round(n*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick);}; requestAnimationFrame(tick);});
+}
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>secObs.observe(s));
+
+renderUnit(); drawPlan(); renderPay(); bindWa();
+}
+</script>
+</body>
+</html>
