@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Westgate Tower · Realty ONE Group Güembe — cinematic ad (voice: Chill, starts at V0)
+const W=1080,H=1920,V0=0.6,DUR=33.4;
+const cv=document.getElementById('c');let ctx=cv.getContext('2d');
+const SANS='"Inter Display","Inter",sans-serif',SERIF='"Lora",serif';
+const GOLD='#D9B26A',GOLDL='#F3DDAA',CREAM='#F4EFE6',INK='#0B0B0C';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,pr=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3),eo5=x=>1-Math.pow(1-x,5),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const ex=x=>x>=1?1:1-Math.pow(2,-10*x),eback=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const v=s=>s+V0; // voice time -> video time
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+const IM={};function load(n,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IM[n]=i;r()};i.onerror=()=>{console.error('img '+src);r()};i.src=src})}
+// graded copies (computed once): warm cinematic grade
+const G={};
+function grade(n,warm=1){const im=IM[n];const c=document.createElement('canvas');const s=Math.min(1,2400/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;const g=c.getContext('2d');
+  g.filter=`contrast(1.10) saturate(1.12) brightness(0.98)`;g.drawImage(im,0,0,c.width,c.height);g.filter='none';
+  g.globalCompositeOperation='soft-light';const lg=g.createLinearGradient(0,0,0,c.height);lg.addColorStop(0,`rgba(255,190,120,${0.22*warm})`);lg.addColorStop(1,`rgba(20,60,90,${0.25*warm})`);g.fillStyle=lg;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='source-over';G[n]=c}
+// draw image covering the frame with ken-burns: z zoom, (fx,fy) focal point 0..1, px/py pan offset in px
+function photo(n,z=1,fx=.5,fy=.5,px=0,py=0,a=1,blur=0){const im=G[n]||IM[n];if(!im)return;const s=Math.max(W/im.width,H/im.height)*z;const w=im.width*s,h=im.height*s;
+  let x=W/2-fx*w+px,y=H/2-fy*h+py;x=Math.min(0,Math.max(W-w,x));y=Math.min(0,Math.max(H-h,y));
+  ctx.save();ctx.globalAlpha=a;if(blur>0.3)ctx.filter=`blur(${blur}px)`;ctx.drawImage(im,x,y,w,h);ctx.restore()}
+function photoPt(n,z,fx,fy,px,py,ix,iy){const im=G[n]||IM[n];const s=Math.max(W/im.width,H/im.height)*z;const w=im.width*s,h=im.height*s;let x=W/2-fx*w+px,y=H/2-fy*h+py;x=Math.min(0,Math.max(W-w,x));y=Math.min(0,Math.max(H-h,y));return [x+ix*w,y+iy*h]}
+function txt(s,x,y,size,color='#fff',weight=700,align='left',ls=-0.03,font=SANS){ctx.font=`${weight} ${size}px ${font}`;ctx.letterSpacing=(ls*size)+'px';ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillStyle=color;ctx.fillText(s,x,y);ctx.letterSpacing='0px'}
+function tw(s,size,weight=700,ls=-0.03,font=SANS){ctx.font=`${weight} ${size}px ${font}`;ctx.letterSpacing=(ls*size)+'px';const w=ctx.measureText(s).width;ctx.letterSpacing='0px';return w}
+function shadowOn(b=40,a=.55,y=8){ctx.shadowColor=`rgba(0,0,0,${a})`;ctx.shadowBlur=b;ctx.shadowOffsetY=y}
+function shadowOff(){ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0}
+// masked rise of a line of words; words: [[text,color,weight,font]], t0 start, stagger
+function riseLine(words,cx,y,size,t,t0,stag=0.09,align='center',out=-1,dur=.55){let total=0;const ws=words.map(w=>{const ww=tw(w[0],size,w[2]||800,-0.035,w[3]||SANS);total+=ww;return ww});const sp=size*0.26;total+=sp*(words.length-1);
+  let x=align==='center'?cx-total/2:cx;const outK=out>0?eio(pr(t,out,out+0.35)):0;
+  words.forEach((w,i)=>{const k=eo5(pr(t,t0+i*stag,t0+i*stag+dur));if(k<=0){x+=ws[i]+sp;return}
+    ctx.save();ctx.beginPath();ctx.rect(x-20,y-size*1.05,ws[i]+40,size*1.35);ctx.clip();const dy=(1-k)*size*1.15-outK*size*1.2;
+    shadowOn(30,.45,6);txt(w[0],x,y+dy,size,w[1]||'#fff',w[2]||800,'left',-0.035,w[3]||SANS);shadowOff();ctx.restore();x+=ws[i]+sp})}
+function chip(label,x,y,t,t0,opts={}){const k=eback(pr(t,t0,t0+0.45));if(k<=0)return;const out=opts.out?eio(pr(t,opts.out,opts.out+0.3)):0;const size=opts.size||34;const w=tw(label,size,600,-0.01)+(opts.dot?92:64),h=size*2.1;
+  ctx.save();ctx.globalAlpha=cl(k)*(1-out);ctx.translate(x,y);ctx.scale(lerp(.85,1,cl(k)),lerp(.85,1,cl(k)));
+  ctx.fillStyle=opts.dark?'rgba(12,12,14,0.62)':'rgba(255,255,255,0.16)';ctx.strokeStyle=opts.gold?'rgba(217,178,106,0.9)':'rgba(255,255,255,0.45)';ctx.lineWidth=2;
+  const x0=opts.align==='left'?0:-w/2;ctx.beginPath();ctx.roundRect(x0,-h/2,w,h,h/2);ctx.fill();ctx.stroke();
+  if(opts.dot){ctx.fillStyle=GOLD;ctx.beginPath();ctx.arc(x0+40,0,9,0,7);ctx.fill()}
+  txt(label,x0+(opts.dot?66:32),size*0.36,size,'#fff',600,'left',-0.01);ctx.restore()}
+// light leak / flares (screen)
+function leak(t,cx,cy,r,a,hue='255,170,90'){ctx.save();ctx.globalCompositeOperation='screen';const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(${hue},${a})`);g.addColorStop(1,`rgba(${hue},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}
+function flash(a){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=`rgba(255,240,215,${a})`;ctx.fillRect(0,0,W,H);ctx.restore()}
+function darken(a,top=0,bot=1){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(0,0,0,${a*top})`);g.addColorStop(.45,`rgba(0,0,0,${a*0.15})`);g.addColorStop(1,`rgba(0,0,0,${a*bot})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+// ------- logos -------
+let WG=null; // westgate split bands (cropped coords): W 0-416, WESTGATE 504-628, Tower 713-1187
+function westgateLogo(cx,top,width,t,t0,shineT){const L=IM.wg;if(!L)return;const S=width/L.width;const dx=cx-width/2;
+  const o=ctxSwap(TMP);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
+  const part=(y0,y1,k,mode)=>{if(k<=0)return;ctx.save();const yy=top+y0*S,hh=(y1-y0)*S;ctx.beginPath();
+    if(mode==='up')ctx.rect(dx-10,yy+hh*(1-k),width+20,hh*k+4);else if(mode==='rise')ctx.rect(dx-10,yy-4,width+20,hh+8);else ctx.rect(dx-10,yy-6,width*k+20,hh+12);ctx.clip();
+    const off=mode==='rise'?(1-k)*hh:mode==='up'?(1-k)*30:0;ctx.drawImage(L,0,y0,L.width,y1-y0,dx,yy+off,width,hh);ctx.restore()};
+  part(0,440,eo5(pr(t,t0,t0+0.55)),'up');part(480,650,eo5(pr(t,t0+0.25,t0+0.7)),'rise');part(690,1188,eio(pr(t,t0+0.45,t0+1.1)),'write');
+  // gold tint on W, shine sweep
+  ctx.globalCompositeOperation='source-atop';const gy=ctx.createLinearGradient(0,top,0,top+440*S);gy.addColorStop(0,'#F6E2B0');gy.addColorStop(1,'#C79A55');ctx.fillStyle=gy;ctx.fillRect(dx,top,width,440*S);
+  const sp=pr(t,shineT,shineT+0.8);if(sp>0&&sp<1){const sx=lerp(dx-300,dx+width+300,eio(sp));ctx.save();ctx.transform(1,0,-0.3,1,0,0);const g=ctx.createLinearGradient(sx-140,0,sx+140,0);g.addColorStop(0,'rgba(255,240,205,0)');g.addColorStop(.5,'rgba(255,245,215,0.95)');g.addColorStop(1,'rgba(255,240,205,0)');ctx.fillStyle=g;ctx.fillRect(sx-500,0,1000,H);ctx.restore()}
+  ctx.globalCompositeOperation='source-over';ctxRestore(o);
+  ctx.save();ctx.shadowColor='rgba(0,0,0,0.6)';ctx.shadowBlur=40;ctx.shadowOffsetY=10;ctx.drawImage(TMP,0,0);ctx.restore()}
+function imgShine(img,x,y,w,h,k,a=1){const c=SHC;c.width=Math.ceil(w);c.height=Math.ceil(h);const g=c.getContext('2d');g.drawImage(img,0,0,w,h);if(k>0&&k<1){g.globalCompositeOperation='source-atop';const sx=lerp(-w*.3,w*1.3,eio(k));g.transform(1,0,-0.3,1,0,0);const gr=g.createLinearGradient(sx-w*.1,0,sx+w*.1,0);gr.addColorStop(0,'rgba(255,240,205,0)');gr.addColorStop(.5,'rgba(255,246,220,0.9)');gr.addColorStop(1,'rgba(255,240,205,0)');g.fillStyle=gr;g.fillRect(-w,0,w*3,h)}
+  ctx.save();ctx.globalAlpha=a;ctx.drawImage(c,x,y);ctx.restore()}
+const TMP=document.createElement('canvas');TMP.width=W;TMP.height=H;const SHC=document.createElement('canvas');
+function ctxSwap(c){const o=ctx;ctx=c.getContext('2d');return o}function ctxRestore(o){ctx=o}
+// ------- scenes (each draws full frame for local time) -------
+const S=[]; // [start,end,fn]
+function scene(a,b,fn){S.push([a,b,fn])}
+// S1 hook: Imaginá tu próximo hogar
+scene(0,v(2.45),t=>{const k=pr(t,0,v(2.45));photo('pool_night',lerp(1.22,1.08,eo(k)),.5,.62,0,0,1,lerp(14,3,eo(pr(t,0,1.4))));darken(1,.5,.9);
+  leak(t,W*0.85-k*300,H*0.18,900,0.32);leak(t,W*0.1,H*0.9,700,0.18,'90,150,255');
+  riseLine([['Imaginá',CREAM,800]],W/2,H*0.44,170,t,v(0.05),0.1);
+  riseLine([['tu',CREAM,300],['próximo',CREAM,800]],W/2,H*0.44+190,120,t,v(0.68),0.18);
+  riseLine([['hogar.',GOLD,'italic 500',SERIF]],W/2,H*0.44+360,170,t,v(1.5),0.1);
+  const line=eo5(pr(t,v(1.7),v(2.3)));ctx.fillStyle=GOLD;ctx.fillRect(W/2-180*line,H*0.44+420,360*line,4)});
+// S2 Lo describís... y aparece (search prompt -> iris reveal)
+const PROMPT='Depa con piscina, frente a Fexpocruz';
+scene(v(2.45),v(4.75),t=>{photo('living',lerp(1.15,1.25,pr(t,v(2.45),v(4.75))),.5,.5,0,0,1,12);ctx.fillStyle='rgba(8,8,10,0.55)';ctx.fillRect(0,0,W,H);
+  riseLine([['Lo',CREAM,300],['describís…',CREAM,800]],W/2,H*0.36,104,t,v(2.4),0.12);
+  const a=eo5(pr(t,v(2.5),v(2.9)));const y=H*0.5;ctx.save();ctx.globalAlpha=a;ctx.translate(0,(1-a)*40);shadowOn(60,.5,16);ctx.fillStyle='rgba(250,247,240,0.96)';ctx.beginPath();ctx.roundRect(90,y-70,900,140,70);ctx.fill();shadowOff();
+  const n=Math.round(PROMPT.length*pr(t,v(2.75),v(3.85)));const s=PROMPT.slice(0,n);txt(s,140,y+16,44,'#222',500,'left',-0.015);if(n<PROMPT.length&&Math.floor(t*3)%2==0){ctx.fillStyle=GOLD;ctx.fillRect(142+tw(s,44,500,-0.015),y-26,4,52)}
+  const press=pr(t,v(3.95),v(4.15));ctx.fillStyle=GOLD;ctx.beginPath();ctx.arc(920,y,46*(1-0.12*Math.sin(press*Math.PI)),0,7);ctx.fill();ctx.strokeStyle='#141414';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(920,y+18);ctx.lineTo(920,y-18);ctx.moveTo(904,y-4);ctx.lineTo(920,y-20);ctx.lineTo(936,y-4);ctx.stroke();ctx.restore();
+  riseLine([['y',CREAM,300],['aparece.',GOLD,'italic 500',SERIF]],W/2,H*0.66,104,t,v(3.6),0.12);
+  // iris reveal of the tower from the send button
+  const ir=eio(pr(t,v(4.25),v(4.75)));if(ir>0){ctx.save();ctx.beginPath();ctx.arc(920,y,ir*2400,0,7);ctx.clip();photo('facade_dusk',1.25,.5,.42);ctx.restore()}});
+// S3 Westgate Tower (official logo over facade)
+scene(v(4.75),v(6.25),t=>{const k=pr(t,v(4.75),v(6.25));photo('facade_dusk',lerp(1.25,1.12,eo(k)),.5,.42,0,lerp(0,-40,k));darken(1,.75,.55);leak(t,W*0.2+k*400,H*0.12,800,0.35);
+  westgateLogo(W/2,H*0.30,780,t,v(4.6),v(5.6));flash(0.5*(1-pr(t,v(4.75),v(5.0))))});
+// S4 frente a la Fexpocruz (aerial + pins)
+let TX=0.513,TY=0.345;
+scene(v(6.25),v(8.85),t=>{const k=pr(t,v(6.25),v(8.85));const zz=lerp(1.0,1.18,eo(k));photo('night',zz,.51,.5);darken(1,.6,.7);
+  const [px,py]=photoPt('night',zz,.51,.5,0,0,TX,TY);
+  const d=eback(pr(t,v(6.45),v(6.9)));if(d>0){ctx.save();ctx.translate(px,py-(1-cl(d))*200);ctx.fillStyle=GOLD;shadowOn(20,.5,6);ctx.beginPath();ctx.arc(0,-60,34,Math.PI*0.85,Math.PI*2.15);ctx.lineTo(0,0);ctx.closePath();ctx.fill();shadowOff();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(0,-60,12,0,7);ctx.fill();ctx.restore();
+    for(let i=0;i<2;i++){const r=((t*0.9+i*0.5)%1);ctx.strokeStyle=`rgba(217,178,106,${0.8*(1-r)})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(px,py,40+r*120,(40+r*120)*0.35,0,0,7);ctx.stroke()}}
+  chip('Westgate Tower',px+60,py-80,t,v(6.7),{gold:true,dark:true,size:30,align:'left'});
+  riseLine([['Frente',CREAM,800],['a',CREAM,300],['la',CREAM,300]],W/2,H*0.115,92,t,v(6.4),0.1);
+  riseLine([['Fexpocruz',GOLD,'italic 500',SERIF]],W/2,H*0.115+118,128,t,v(7.7),0.1);
+  const a=eo(pr(t,v(8.1),v(8.5)));ctx.globalAlpha=a;txt('Av. Roca y Coronado · Santa Cruz',W/2,H*0.86,34,'rgba(255,255,255,0.85)',500,'center',0.02);ctx.globalAlpha=1});
+// S5 152 departamentos / 17 pisos (tower night + floor scan + counters)
+scene(v(8.85),v(12.65),t=>{const k=pr(t,v(8.85),v(12.65));photo('tower_night',lerp(1.08,1.2,eo(k)),.5,lerp(.62,.4,eio(k)));darken(1,.5,.85);
+  // floor scan lines
+  const fl=Math.floor(17*pr(t,v(11.0),v(12.2)));for(let i=0;i<17;i++){const y=H*0.80-i*52;const on=i<fl;ctx.fillStyle=on?'rgba(217,178,106,0.85)':'rgba(255,255,255,0.10)';ctx.fillRect(70,y,on?60:40,4);if(on&&i===fl-1){ctx.fillStyle='rgba(243,221,170,0.18)';ctx.fillRect(0,y-24,W,48)}}
+  const n=Math.round(152*eo(pr(t,v(9.0),v(10.2))));const a1=eo5(pr(t,v(8.95),v(9.3)));
+  ctx.save();ctx.globalAlpha=a1;shadowOn(40,.6,8);txt(String(n),W/2,H*0.32,260,'#fff',800,'center',-0.05);shadowOff();ctx.restore();
+  riseLine([['departamentos',CREAM,500]],W/2,H*0.32+90,64,t,v(9.4),0.1);
+  const m=Math.round(17*eo(pr(t,v(11.1),v(11.9))));const a2=eo5(pr(t,v(11.0),v(11.3)));
+  ctx.save();ctx.globalAlpha=a2;shadowOn(40,.6,8);txt(String(m),W/2,H*0.56,220,GOLD,800,'center',-0.05);shadowOff();ctx.restore();
+  riseLine([['pisos',CREAM,500]],W/2,H*0.56+80,64,t,v(11.35),0.1)});
+// S6 amenities quick cuts
+function amen(n,a,b,label,fx,fy,zoom0,zoom1,extra){scene(a,b,t=>{const k=pr(t,a,b);photo(n,lerp(zoom0,zoom1,eo(k)),fx,fy,lerp(30,-30,k),0);darken(1,.35,.75);extra&&extra(t);
+  riseLine(label,W/2,H*0.80,92,t,a+0.03,0.08)})}
+amen('pool',v(12.65),v(13.95),[['Piscina',CREAM,800],['panorámica',GOLD,'italic 500',SERIF]],.5,.6,1.15,1.28,t=>leak(t,W*0.8,H*0.1,700,0.3));
+amen('sauna',v(13.95),v(14.65),[['Sauna',CREAM,800]],.55,.5,1.2,1.32);
+amen('cowork',v(14.65),v(15.4),[['Cowork',CREAM,800]],.35,.5,1.2,1.32);
+scene(v(15.4),v(17.85),t=>{const k=pr(t,v(15.4),v(17.85));photo('lobby',lerp(1.15,1.3,eo(k)),.42,.5);darken(1,.4,.8);
+  // face-scan HUD
+  const cx=W/2,cy=H*0.40,s=lerp(1.25,1,eo5(pr(t,v(15.5),v(15.9))));const a=eo(pr(t,v(15.5),v(15.8)));ctx.save();ctx.globalAlpha=a;ctx.translate(cx,cy);ctx.scale(s,s);ctx.strokeStyle=GOLD;ctx.lineWidth=6;
+  const R=170,L=60;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{ctx.beginPath();ctx.moveTo(sx*R,sy*(R-L));ctx.lineTo(sx*R,sy*R);ctx.lineTo(sx*(R-L),sy*R);ctx.stroke()});
+  ctx.strokeStyle='rgba(243,221,170,0.75)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,-10,80,105,0,0,7);ctx.stroke();ctx.beginPath();ctx.arc(-30,-30,8,0,7);ctx.arc(30,-30,8,0,7);ctx.stroke();ctx.beginPath();ctx.arc(0,30,30,0.2*Math.PI,0.8*Math.PI);ctx.stroke();
+  const sc=((t-v(15.6))*1.4)%1;ctx.fillStyle='rgba(243,221,170,0.35)';ctx.fillRect(-R,-R+sc*2*R,2*R,6);
+  const okk=eback(pr(t,v(16.6),v(16.95)));if(okk>0){ctx.fillStyle=GOLD;ctx.beginPath();ctx.arc(0,R+70,42*cl(okk,0,1.2),0,7);ctx.fill();ctx.strokeStyle='#141414';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-18,R+70);ctx.lineTo(-4,R+84);ctx.lineTo(20,R+58);ctx.stroke()}ctx.restore();
+  riseLine([['Seguridad',CREAM,800]],W/2,H*0.74,96,t,v(15.45),0.1);riseLine([['reconocimiento facial',GOLD,'italic 500',SERIF]],W/2,H*0.74+110,74,t,v(16.3),0.1)});
+// S7 price
+scene(v(17.85),v(20.8),t=>{const k=pr(t,v(17.85),v(20.8));photo('liv80',lerp(1.1,1.22,eo(k)),.45,.5,lerp(40,-40,k));ctx.fillStyle='rgba(6,6,8,0.55)';ctx.fillRect(0,0,W,H);leak(t,W*0.9,H*0.3,800,0.25);
+  riseLine([['Departamentos',CREAM,500]],W/2,H*0.36,70,t,v(17.9),0.1);riseLine([['desde',CREAM,300]],W/2,H*0.36+90,60,t,v(18.6),0.1);
+  const a=eo5(pr(t,v(18.95),v(19.3)));const val=Math.round(68040*eo(pr(t,v(19.0),v(20.3))));const s='USD '+val.toLocaleString('es-BO');ctx.save();ctx.globalAlpha=a;ctx.translate(0,(1-a)*60);shadowOn(50,.6,10);txt(s,W/2,H*0.52,150,GOLD,800,'center',-0.04);shadowOff();ctx.restore();
+  chip('1 dormitorio · precio al contado',W/2,H*0.62,t,v(20.0),{dark:true,size:30});
+  chip('Reservá con Bs 25.000',W/2,H*0.69,t,v(20.2),{gold:true,dark:true,size:32})});
+// S8 contrato certificado
+scene(v(20.8),v(24.35),t=>{const k=pr(t,v(20.8),v(24.35));photo('bed80a',lerp(1.12,1.24,eo(k)),.5,.5,0,0,1,10);ctx.fillStyle='rgba(6,6,8,0.5)';ctx.fillRect(0,0,W,H);
+  const a=eo5(pr(t,v(20.85),v(21.3)));const cx=W/2,cy=H*0.43;ctx.save();ctx.globalAlpha=a;ctx.translate(cx,cy+(1-a)*80);ctx.rotate(lerp(-0.08,-0.03,a));shadowOn(60,.5,20);ctx.fillStyle=CREAM;ctx.beginPath();ctx.roundRect(-300,-380,600,760,24);ctx.fill();shadowOff();
+  txt('CONTRATO',0,-270,44,'#1b1b1b',800,'center',0.12);txt('Westgate Tower · W3',0,-220,28,'#777',500,'center',0.02);
+  const lines=Math.floor(9*pr(t,v(21.1),v(22.4)));for(let i=0;i<9;i++){ctx.fillStyle=i<lines?'#cfc6b8':'#ece5da';ctx.fillRect(-230,-160+i*44,i%3==2?300:460,12)}
+  const st=pr(t,v(22.5),v(22.8));if(st>0){const sc=lerp(2.2,1,eo5(st));ctx.save();ctx.translate(120,250);ctx.rotate(-0.25);ctx.scale(sc,sc);ctx.globalAlpha=cl(st*1.5);ctx.strokeStyle='#B5893F';ctx.lineWidth=8;ctx.beginPath();ctx.arc(0,0,105,0,7);ctx.stroke();ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,88,0,7);ctx.stroke();txt('CERTIFICADO',0,-12,26,'#B5893F',800,'center',0.08);txt('libre de cláusulas',0,22,18,'#B5893F',600,'center',0.02);txt('abusivas',0,46,18,'#B5893F',600,'center',0.02);ctx.restore()}
+  ctx.restore();
+  riseLine([['Contrato',CREAM,800],['certificado',GOLD,'italic 500',SERIF]],W/2,H*0.80,84,t,v(20.95),0.12);
+  const a2=eo(pr(t,v(22.0),v(22.4)));ctx.globalAlpha=a2;txt('Libre de cláusulas abusivas',W/2,H*0.80+80,40,'rgba(255,255,255,0.9)',500,'center',0.01);ctx.globalAlpha=1;
+  flash(0.35*(1-pr(t,v(22.5),v(22.75)))*(t>v(22.5)?1:0))});
+// S9 Diseñado para vos
+scene(v(24.35),v(26.05),t=>{const k=pr(t,v(24.35),v(26.05));photo('churras',lerp(1.12,1.26,eo(k)),.5,.5,lerp(-30,30,k));darken(1,.4,.75);leak(t,W*0.5,H*0.2,900,0.3);
+  riseLine([['Diseñado',CREAM,800]],W/2,H*0.46,140,t,v(24.4),0.1);riseLine([['para vos.',GOLD,'italic 500',SERIF]],W/2,H*0.46+160,140,t,v(25.0),0.1)});
+// S10 logos + CTA
+scene(v(26.05),DUR,t=>{const k=pr(t,v(26.05),DUR);ctx.fillStyle=INK;ctx.fillRect(0,0,W,H);photo('tower_night',lerp(1.3,1.42,k),.5,.3,0,0,0.35,18);ctx.fillStyle='rgba(8,8,10,0.55)';ctx.fillRect(0,0,W,H);
+  leak(t,W/2,H*0.32,700,0.22);westgateLogo(W/2,H*0.17,640,t,v(26.0),v(26.9));
+  const rp=eo5(pr(t,v(27.5),v(28.1)));if(rp>0&&IM.rog){const w=820,h=w*IM.rog.height/IM.rog.width;ctx.save();ctx.globalAlpha=rp;ctx.translate(0,(1-rp)*40);ctx.shadowColor='rgba(217,178,106,0.35)';ctx.shadowBlur=40;imgShine(IM.rog,W/2-w/2,H*0.55,w,h,pr(t,v(28.3),v(29.2)));ctx.restore()}
+  const l=eo5(pr(t,v(27.3),v(27.9)));ctx.fillStyle=GOLD;ctx.fillRect(W/2-220*l,H*0.515,440*l,3);
+  const cp=eback(pr(t,v(29.4),v(29.85)));if(cp>0){const pw=640,ph=124,x=W/2-pw/2,y=H*0.72;ctx.save();ctx.translate(W/2,y+ph/2);const pulse=1+0.025*Math.sin((t-v(29.9))*6)*(t>v(29.9)?1:0);ctx.scale(cl(cp,0,1.15)*pulse,cl(cp,0,1.15)*pulse);ctx.translate(-W/2,-(y+ph/2));
+    ctx.shadowColor='rgba(217,178,106,0.6)';ctx.shadowBlur=50;ctx.fillStyle=GOLD;ctx.beginPath();ctx.roundRect(x,y,pw,ph,62);ctx.fill();ctx.shadowBlur=0;txt('Conocé más en el link',x+64,y+ph/2+15,42,'#141414',700,'left',-0.01);
+    ctx.fillStyle='#141414';ctx.beginPath();ctx.arc(x+pw-64,y+ph/2,40,0,7);ctx.fill();ctx.strokeStyle=GOLD;ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+pw-80,y+ph/2);ctx.lineTo(x+pw-48,y+ph/2);ctx.moveTo(x+pw-62,y+ph/2-14);ctx.lineTo(x+pw-48,y+ph/2);ctx.lineTo(x+pw-62,y+ph/2+14);ctx.stroke();ctx.restore()}
+  const f=eo(pr(t,v(30.2),v(30.8)));ctx.globalAlpha=f;txt('Reserva Bs 25.000  ·  Entrega sept. 2028',W/2,H*0.84,32,'rgba(255,255,255,0.8)',500,'center',0.02);ctx.globalAlpha=1});
+// whip transitions at scene boundaries (motion-blurred push)
+const WHIP=[v(2.45),v(4.75)+99,v(6.25),v(8.85),v(12.65),v(13.95),v(14.65),v(15.4),v(17.85),v(20.8),v(24.35),v(26.05)];
+const FL=document.createElement('canvas');FL.width=W;FL.height=H;
+function sceneAt(t){for(const s of S)if(t>=s[0]&&t<s[1])return s;return S[S.length-1]}
+function drawScene(s,t,c){const o=ctxSwap(c);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.filter='none';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);s[2](t);ctxRestore(o)}
+const A=document.createElement('canvas');A.width=W;A.height=H;const B=document.createElement('canvas');B.width=W;B.height=H;
+function render(t){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.filter='none';
+  const s=sceneAt(t);let wt=null;for(const w of WHIP){if(Math.abs(t-w)<0.16){wt=w;break}}
+  if(wt===null){drawScene(s,t,A);ctx.drawImage(A,0,0)}
+  else{const k=(t-wt+0.16)/0.32;const prev=sceneAt(wt-0.001),next=sceneAt(wt+0.001);drawScene(prev,Math.min(t,wt-0.001),A);drawScene(next,Math.max(t,wt),B);
+    const e=eio(k);const dirUp=WHIP.indexOf(wt)%2===0;const off=e*H;const blur=Math.sin(k*Math.PI)*36;
+    ctx.save();ctx.filter=`blur(${blur}px)`;if(dirUp){ctx.drawImage(A,0,-off);ctx.drawImage(B,0,H-off)}else{ctx.drawImage(A,-off*W/H,0);ctx.drawImage(B,W-off*W/H,0)}ctx.restore();
+    flash(0.25*Math.sin(k*Math.PI))}
+  // global finishing: vignette, grain, fade
+  const vg=ctx.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.78);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=0.07;ctx.globalCompositeOperation='overlay';const o=Math.floor((t*997)%256);for(let y=-o;y<H;y+=256)for(let x=-((o*3)%256);x<W;x+=256)ctx.drawImage(GR,x,y);ctx.restore();
+  // legal note during photo scenes
+  if(t>v(4.8)&&t<v(26.0)){ctx.save();ctx.globalAlpha=0.55;txt('Imágenes ilustrativas',W-40,H-40,22,'#fff',500,'right',0.02);ctx.restore()}
+  const fi=pr(t,0,0.12);if(fi<1){ctx.fillStyle=`rgba(0,0,0,${1-fi})`;ctx.fillRect(0,0,W,H)}
+  const fo=pr(t,DUR-0.5,DUR);if(fo>0){ctx.fillStyle=`rgba(0,0,0,${fo})`;ctx.fillRect(0,0,W,H)}}
+const GR=document.createElement('canvas');GR.width=GR.height=256;{const g=GR.getContext('2d'),d=g.createImageData(256,256);const R=rng(7);for(let i=0;i<d.data.length;i+=4){const q=R()*255;d.data[i]=d.data[i+1]=d.data[i+2]=q;d.data[i+3]=255}g.putImageData(d,0,0)}
+function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),type,g});
+  add(0.05,'swell',0.8);add(v(0.05),'pop',0.5);add(v(0.68),'tick',0.5);add(v(0.86),'tick',0.5);add(v(1.5),'shimmer',0.6);
+  WHIP.forEach(w=>{if(w<DUR)add(w-0.12,'whoosh',0.9)});
+  for(let i=0;i<PROMPT.length;i++)add(v(2.75)+(v(3.85)-v(2.75))*i/PROMPT.length,PROMPT[i]===' '?'space':'key',0.7);
+  add(v(3.95),'click');add(v(4.25),'morph');add(v(4.75),'boom',1.0);add(v(5.6),'shimmer',0.8);
+  add(v(6.45),'drop',0.8);add(v(7.75),'pop',0.7);add(v(7.9),'scan',0.5);
+  for(let i=0;i<14;i++)add(v(9.0)+i*0.085,'tick',0.45);add(v(8.95),'boom',0.6);for(let i=0;i<17;i++)add(v(11.0)+i*0.07,'tick',0.35);add(v(11.0),'boom',0.5);
+  add(v(12.65),'boom',0.7);add(v(15.5),'scan',0.8);add(v(16.6),'ok',0.9);
+  add(v(18.95),'boom',0.7);for(let i=0;i<16;i++)add(v(19.0)+i*0.08,'coin',0.25);add(v(20.0),'pop',0.6);add(v(20.2),'pop',0.6);
+  add(v(20.85),'flip',0.8);add(v(22.5),'boom',0.9);add(v(24.4),'swell',0.6);
+  add(v(26.05),'boom',1.0);add(v(26.9),'shimmer',0.9);add(v(27.5),'sparkle',0.8);add(v(28.3),'shimmer',0.7);add(v(29.4),'pop',0.9);
+  return {dur:DUR,events:ev.sort((a,b)=>a.t-b.t)}}
+window.render=render;window.events=events;
+window.ready=(async()=>{for(const w of [300,400,500,600,700,800])await document.fonts.load(`${w} 40px ${SANS}`);await document.fonts.load(`400 40px ${SERIF}`);await document.fonts.load(`italic 400 40px ${SERIF}`);
+  const L=['pool_night','living','facade_dusk','night','tower_night','pool','sauna','cowork','lobby','liv80','bed80a','churras'];
+  await Promise.all(L.map(n=>load(n,'assets/'+n+'.jpg')).concat([load('wg','assets/westgate-clean.png'),load('rog','assets/rog-guembe-tex-white.png')]));
+  L.forEach(n=>IM[n]&&grade(n));render(0);return true})();
+</script></body></html>

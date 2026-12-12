@@ -36,3 +36,6 @@ Westgate igual con `rwg.py` (partes p1/p2/p3: 0–11,5 / 11,5–23 / 23–34,3, 
 Si cambia la narración, medir dónde empieza cada frase (silencios o marcas de palabras de ElevenLabs) y actualizar el mapeo de tiempos al final de cada HTML: `WN`/`WO` en `wg.html` y `_WN`/`_WO` en `rog.html` (tiempo nuevo → tiempo de diseño). Los eventos de sonido se ajustan solos.
 
 Para subir a Meta: copia de 720×1280 de menos de 3,8 MB (dos pasadas de libx264, audio AAC 96k).
+
+## Video 3: Westgate Tower Cinematic (Güembe), 33,4 s
+Motor `wgpro.html` (fotos reales con Ken Burns y gradación cálida, transiciones whip con desenfoque, texto revelado por máscara, pin en la foto aérea, contador 152/17, escaneo facial, precio USD 68.040, sello de contrato certificado, cierre con logos oficiales). Render `rpro.py` (partes 0–11,4 / 11,4–22,8 / 22,8–33,4, lista `out/prol.txt`), audio `proaudio.py`, mezcla `mixpro.py voz/westgate_chill.mp3` (voz a 0,6 s). Final: `entregas/westgate-tower-cinematic-guembe-9x16.mp4`.
