@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Westgate Tower · Frente a la Fexpocruz</title>
+<meta name="description" content="Algo nuevo se levanta frente a la Fexpocruz. Pedí tu presentación privada de Westgate Tower con Realty ONE Group Bolivia.">
+<meta property="og:title" content="Westgate Tower · Lo que viene, se vive desde arriba">
+<meta property="og:description" content="Pedí tu presentación privada por WhatsApp.">
+<meta property="og:image" content="img/tower.jpg">
+<meta name="theme-color" content="#08080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080a;--ink:#f4efe6;--mute:rgba(244,239,230,.72);--gold:#d9b26a;--gold2:#f3dcaa;--line:rgba(217,178,106,.32)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:end center;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-2}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.18);filter:blur(14px) brightness(.35);animation:reveal 3.2s cubic-bezier(.2,.7,.1,1) .2s forwards}
+@keyframes reveal{to{transform:scale(1.02);filter:blur(0) brightness(.78)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,8,10,.6) 0%,rgba(8,8,10,0) 22%,rgba(8,8,10,.35) 42%,rgba(8,8,10,.9) 64%,rgba(8,8,10,1) 90%)}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;padding-top:max(18px,env(safe-area-inset-top))}
+.top img{height:30px;width:auto}
+.top .tag{font-size:11px;letter-spacing:.26em;font-weight:600;color:var(--gold2);text-transform:uppercase}
+.hero-c{width:min(680px,100% - 40px);text-align:center;padding-bottom:max(54px,env(safe-area-inset-bottom));opacity:0;transform:translateY(24px);animation:up 1.2s cubic-bezier(.2,.7,.1,1) 1.6s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero-c .logo{width:min(230px,56vw);margin:0 auto 22px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,9.5vw,74px);line-height:1.02;margin:14px 0 16px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold2)}
+.lead{font-size:clamp(16px,4.2vw,19px);line-height:1.55;color:var(--mute);margin:0 auto 28px;max-width:30em;font-weight:300}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px;white-space:nowrap;letter-spacing:.01em;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.gold{background:linear-gradient(180deg,#f0d394,#c99a4c);color:#16110a;box-shadow:0 10px 34px rgba(217,178,106,.32),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(217,178,106,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.gold:active{transform:scale(.98)}
+.note{display:block;margin-top:14px;font-size:13px;color:rgba(244,239,230,.6)}
+.scroll{display:block;margin:30px auto 0;width:1px;height:42px;background:linear-gradient(var(--gold),transparent)}
+
+/* reasons */
+section{padding:96px 0}
+.intro{text-align:center;max-width:620px;margin:0 auto 52px}
+h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,7vw,54px);line-height:1.06;margin:14px 0 0}
+h2 em{font-style:italic;color:var(--gold2)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#111;border:1px solid rgba(217,178,106,.18)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.card:hover img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(5,5,6,.92))}
+.card .t{position:absolute;left:22px;right:22px;bottom:22px;z-index:1}
+.card .n{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:600}
+.card h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;line-height:1.1;margin:8px 0 6px}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
+
+/* locked */
+.locked{padding:0}
+.lock{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0d0c0b;display:grid;grid-template-columns:1.1fr 1fr;min-height:400px}
+.lock .blur{position:relative;overflow:hidden;background:#e9e4da}
+.lock .blur img{width:100%;height:100%;object-fit:cover;filter:blur(7px) sepia(.5) contrast(1.1);transform:scale(1.1)}
+.lock .blur .pad{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(40,30,16,.35),rgba(8,8,10,.78))}
+.padlock{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:rgba(8,8,10,.75);border:1px solid var(--gold);box-shadow:0 0 0 10px rgba(217,178,106,.08),0 0 40px rgba(217,178,106,.3)}
+.padlock svg{width:30px;height:30px}
+.lock .txt{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.lock .txt h2{font-size:clamp(32px,5vw,46px);margin:0}
+.lock ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lock li{display:flex;gap:12px;align-items:center;color:var(--mute);font-size:16px}
+.lock li::before{content:"";width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--gold);flex:none}
+
+/* trust */
+.trust{text-align:center}
+.trust .rog{width:min(360px,80vw);margin:0 auto 26px}
+.trust p{max-width:34em;margin:0 auto;color:var(--mute);line-height:1.6;font-size:17px}
+.trust .since{margin-top:18px}
+
+/* final */
+.final{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:120px 0 140px}
+.final .bg{position:absolute;inset:0;z-index:-1}
+.final .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:brightness(.32)}
+.final .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(8,8,10,.35) 30%,rgba(8,8,10,.35) 70%,var(--bg))}
+.person{display:inline-flex;align-items:center;gap:14px;margin:26px 0 30px;padding:12px 22px 12px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:left}
+.person .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f0d394,#b98b40);color:#1a1209;font-weight:700;font-size:16px}
+.person b{display:block;font-size:16px}
+.person span{font-size:13px;color:var(--mute)}
+footer{padding:28px 20px 110px;text-align:center;color:rgba(244,239,230,.45);font-size:12px;line-height:1.7;border-top:1px solid rgba(217,178,106,.14)}
+
+/* sticky */
+.sticky{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:none;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.sticky.on{transform:none}
+.sticky .btn{width:100%}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+.cards .rv:nth-child(2){transition-delay:.12s}.cards .rv:nth-child(3){transition-delay:.24s}
+
+@media (max-width:820px){
+ .cards{grid-template-columns:1fr;gap:14px}
+ .card{aspect-ratio:4/3.4}
+ .lock{grid-template-columns:1fr}
+ .lock .blur{min-height:230px}
+ .lock .txt{padding:34px 24px 38px}
+ section{padding:76px 0}
+ .sticky{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+ .hero-img img{animation:none;transform:none;filter:brightness(.78)}
+ .hero-c{animation:none;opacity:1;transform:none}
+ .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol></svg>
+
+<header class="hero">
+ <div class="hero-img"><img src="img/tower.jpg" alt="Westgate Tower de noche, frente a la Fexpocruz" fetchpriority="high"></div>
+ <div class="top"><img src="img/rog.png" alt="Realty ONE Group Bolivia"><span class="tag">Preventa privada</span></div>
+ <div class="hero-c">
+  <img class="logo" src="img/westgate.png" alt="Westgate Tower">
+  <div class="eyebrow">Frente a la Fexpocruz</div>
+  <h1>Lo que viene,<br>se vive <em>desde arriba.</em></h1>
+  <p class="lead">Hay proyectos que se entienden mejor en una conversación. Pedí tu presentación privada y te contamos todo.</p>
+  <a class="btn gold wa" data-msg="Hola Fernando, vi Westgate Tower y quiero la presentación privada." href="https://wa.me/59177091191"><svg aria-hidden="true"><use href="#wa"/></svg>Quiero mi presentación privada</a>
+  <span class="note">Te responde Fernando Barba por WhatsApp</span>
+  <span class="scroll" aria-hidden="true"></span>
+ </div>
+</header>
+
+<main>
+ <section>
+  <div class="wrap">
+   <div class="intro rv"><div class="eyebrow">Una nueva forma de vivir</div><h2>Tres razones para <em>preguntar.</em></h2></div>
+   <div class="cards">
+    <article class="card rv"><img src="img/pool.jpg" alt="Piscina en altura de noche" loading="lazy"><div class="t"><div class="n">01</div><h3>Piscina en las alturas</h3><p>La ciudad entera como paisaje.</p></div></article>
+    <article class="card rv"><img src="img/aerial.jpg" alt="Vista aérea de la zona de la Fexpocruz" loading="lazy"><div class="t"><div class="n">02</div><h3>Donde crece la ciudad</h3><p>Frente a la Fexpocruz, sobre la Av. Roca y Coronado.</p></div></article>
+    <article class="card rv"><img src="img/lobby.jpg" alt="Lobby de Westgate Tower" loading="lazy"><div class="t"><div class="n">03</div><h3>Pensado para vos</h3><p>Espacios para vivir, trabajar y descansar sin salir de casa.</p></div></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="locked">
+  <div class="wrap">
+   <div class="lock rv">
+    <div class="blur" aria-hidden="true"><img src="img/plano.jpg" alt="" loading="lazy"><div class="pad"><div class="padlock"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b26a" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="#d9b26a" stroke="none"/></svg></div></div></div>
+    <div class="txt">
+     <div class="eyebrow">Solo en privado</div>
+     <h2>El resto, te lo contamos <em>en persona.</em></h2>
+     <ul><li>Plantas y vistas de cada piso</li><li>Beneficios de preventa</li><li>Visita guiada al proyecto</li></ul>
+     <div><a class="btn gold wa" data-msg="Hola Fernando, quiero ver las plantas y los beneficios de preventa de Westgate Tower." href="https://wa.me/59177091191"><svg aria-hidden="true"><use href="#wa"/></svg>Desbloquear por WhatsApp</a></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="trust">
+  <div class="wrap rv">
+   <img class="rog" src="img/rog.png" alt="Realty ONE Group Bolivia" loading="lazy">
+   <p>Con el respaldo de Realty ONE Group, una de las redes inmobiliarias de mayor crecimiento en el mundo.</p>
+   <div class="eyebrow since">Desde 2024, también en Bolivia</div>
+  </div>
+ </section>
+
+ <section class="final">
+  <div class="bg"><img src="img/facade.jpg" alt="" loading="lazy"></div>
+  <div class="wrap rv">
+   <div class="eyebrow">Tu próximo paso</div>
+   <h2>Este diciembre, <em>decidí distinto.</em></h2>
+   <div class="person"><div class="av">FB</div><div><b>Fernando Barba</b><span>Socio · Realty ONE Group Bolivia</span></div></div><br>
+   <a class="btn gold wa" data-msg="Hola Fernando, quiero conocer Westgate Tower. ¿Me contás más?" href="https://wa.me/59177091191"><svg aria-hidden="true"><use href="#wa"/></svg>Escribirle a Fernando</a>
+  </div>
+ </section>
+</main>
+
+<footer>Westgate Tower · Av. Roca y Coronado, frente a la Fexpocruz · Santa Cruz de la Sierra<br>Realty ONE Group Bolivia · WhatsApp +591 770 91 191 · Imágenes ilustrativas.</footer>
+
+<div class="sticky" id="sticky"><a class="btn gold wa" data-msg="Hola Fernando, vi Westgate Tower y quiero la presentación privada." href="https://wa.me/59177091191"><svg aria-hidden="true"><use href="#wa"/></svg>Escribir por WhatsApp</a></div>
+
+<script>
+(function(){
+ var NUM="59177091191", ref="";
+ try{var q=new URLSearchParams(location.search);ref=[q.get("utm_source"),q.get("utm_campaign"),q.get("utm_content")].filter(Boolean).join(" / ");
+  if(ref)localStorage.setItem("wg2_ref",ref);else ref=localStorage.getItem("wg2_ref")||"";}catch(e){}
+ document.querySelectorAll("a.wa[data-msg]").forEach(function(a){
+  a.href="https://wa.me/"+NUM+"?text="+encodeURIComponent(a.dataset.msg+(ref?"\n(Ref: "+ref+")":""));
+  a.addEventListener("click",function(){try{if(window.fbq)fbq("track","Contact");if(window.va)window.va("event",{name:"whatsapp"});}catch(e){}});
+ });
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.15});
+ document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
+ var st=document.getElementById("sticky"),hero=document.querySelector(".hero");
+ new IntersectionObserver(function(es){st.classList.toggle("on",!es[0].isIntersecting);},{threshold:.05}).observe(hero);
+})();
+</script>
+</body>
+</html>
