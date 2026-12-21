@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const V0=0.5,DUR=26.2;</script>
+<script src="core.js"></script>
+<script>
+// V3 · "Misterio" — blueprint, dark navy + gold lines
+LEGAL=[v(5.2),v(18.15)];
+function bgBlue(){const g=ctx.createRadialGradient(W/2,H*0.45,0,W/2,H*0.45,H*0.8);g.addColorStop(0,'#0f1a24');g.addColorStop(1,'#030507');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function grid(t,a=1){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(120,170,210,0.08)';ctx.lineWidth=1;const o=(t*12)%60;ctx.beginPath();for(let x=-60+o;x<W+60;x+=60){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=-60+o;y<H+60;y+=60){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
+  ctx.strokeStyle='rgba(120,170,210,0.14)';ctx.beginPath();for(let x=-240+o;x<W+240;x+=240){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=-240+o;y<H+240;y+=240){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();ctx.restore()}
+// wireframe tower: k (0..1) build progress
+const FL=18;
+function wire(k,cx,base,top,a=1,lw=2.4){const wB=560,wT=380;ctx.save();ctx.globalAlpha=a;ctx.lineCap='round';
+  const yAt=i=>lerp(base,top,i/FL),wAt=i=>lerp(wB,wT,Math.pow(i/FL,1.4));const lean=i=>Math.pow(i/FL,2)*60;
+  const built=k*FL;
+  ctx.strokeStyle='rgba(217,178,106,0.95)';ctx.lineWidth=lw;ctx.shadowColor='rgba(217,178,106,0.8)';ctx.shadowBlur=14;
+  // edges up to current height
+  const hTop=Math.min(FL,built+0.6);ctx.beginPath();for(let s of [-1,1]){ctx.moveTo(cx+s*wB/2,base);for(let i=0;i<=hTop;i+=0.25)ctx.lineTo(cx+s*wAt(i)/2+lean(i)*(s>0?1:0.2),yAt(i));}ctx.stroke();
+  // inner vertical mullions
+  ctx.lineWidth=lw*0.5;ctx.strokeStyle='rgba(217,178,106,0.45)';ctx.beginPath();for(let m=-2;m<=2;m++){ctx.moveTo(cx+m*wB/6,base);for(let i=0;i<=hTop;i+=0.5)ctx.lineTo(cx+m*wAt(i)/6+lean(i)*0.6*(m+2)/4,yAt(i))}ctx.stroke();
+  // floors
+  for(let i=0;i<=FL;i++){const p=cl(built-i+1);if(p<=0)break;const y=yAt(i),w=wAt(i);const x0=cx-w/2+lean(i)*0.2,x1=cx+w/2+lean(i);ctx.lineWidth=i%6==0?lw*1.3:lw*0.8;ctx.strokeStyle=`rgba(243,221,170,${i%6==0?0.95:0.7})`;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(lerp(x0,x1,eo(p)),y);ctx.stroke();
+    if(p<1){ctx.fillStyle='rgba(255,240,205,0.95)';ctx.beginPath();ctx.arc(lerp(x0,x1,eo(p)),y,6,0,7);ctx.fill()}}
+  ctx.restore()}
+// S1 what is being built?
+scene(0,v(3.4),t=>{bgBlue();grid(t);const k=eio(pr(t,v(0.7),v(3.2)));wire(k,W/2,H*0.84,H*0.34);
+  // scan beam at the current floor
+  if(k>0&&k<1){const y=lerp(H*0.84,H*0.34,k);const g=ctx.createLinearGradient(0,y-60,0,y+60);g.addColorStop(0,'rgba(217,178,106,0)');g.addColorStop(.5,'rgba(217,178,106,0.18)');g.addColorStop(1,'rgba(217,178,106,0)');ctx.fillStyle=g;ctx.fillRect(0,y-60,W,120)}
+  riseLine([['¿Ya',CREAM,300],['viste',CREAM,800]],W/2,H*0.1,104,t,v(0.0),0.12);
+  riseLine([['lo',CREAM,300],['que',CREAM,300],['se',CREAM,300],['está',CREAM,300]],W/2,H*0.1+110,72,t,v(0.5),0.06);
+  riseLine([['construyendo?',GOLD,'italic 500',SERIF]],W/2,H*0.1+215,104,t,v(1.1),0.1);
+  popIn(t,v(1.8),W/2,H*0.91,()=>{glass(W/2-330,H*0.91-58,660,116,58,{fill:'rgba(8,14,20,0.6)'});icon('pin',W/2-290,H*0.91-28,56,GOLD,3);txt('Frente a la Fexpocruz',W/2-220,H*0.91+15,40,'#fff',600,'left',-0.01)},{dy:80})});
+// S2 few people know
+scene(v(3.4),v(5.2),t=>{bgBlue();grid(t,0.7);
+  riseLine([['Pocos',CREAM,800],['lo',CREAM,300],['saben',CREAM,300]],W/2,H*0.17,104,t,v(3.5),0.12);
+  riseLine([['todavía.',GOLD,'italic 500',SERIF]],W/2,H*0.17+140,130,t,v(4.38),0.1);
+  popIn(t,v(3.55),W/2,H*0.56,()=>{const x=W/2-330,y=H*0.56-330;glass(x,y,660,660,44,{fill:'rgba(10,16,22,0.7)'});
+    txt('PROYECTO',x+60,y+100,28,GOLDL,700,'left',0.24);txt('W · Santa Cruz',x+60,y+150,40,'#fff',700,'left',-0.01);
+    for(let i=0;i<7;i++){const w=[480,380,520,300,460,420,250][i];const kk=eo5(pr(t,v(3.7)+i*0.07,v(4.0)+i*0.07));ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(x+60,y+210+i*52,w,18);ctx.fillStyle='#050608';ctx.fillRect(x+60,y+204+i*52,w*kk,30)}
+    const lk=eback(pr(t,v(4.1),v(4.45)));if(lk>0){ctx.save();ctx.translate(x+560,y+110);ctx.scale(lk,lk);ctx.fillStyle='rgba(217,178,106,0.18)';ctx.beginPath();ctx.arc(0,0,52,0,7);ctx.fill();icon('lock',-30,-32,60,GOLD,3);ctx.restore()}},{dy:120,from:0.85})});
+// S3 a design tower: blueprint -> render scan
+scene(v(5.2),v(6.95),t=>{const k=pr(t,v(5.2),v(6.95));const sc=eio(pr(t,v(5.35),v(6.4)));const yS=H*sc;
+  bgBlue();grid(t);wire(1,W/2,H*0.84,H*0.34);
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,yS);ctx.clip();photo('facade_dusk',lerp(1.18,1.1,k),.5,.42);darken(1,.5,.8);ctx.restore();
+  if(sc>0&&sc<1){ctx.fillStyle='rgba(255,240,205,0.95)';ctx.fillRect(0,yS-2,W,4);leak(W/2,yS,500,0.35,'240,205,140')}
+  riseLine([['Una',CREAM,300],['torre',CREAM,800]],W/2,H*0.12,110,t,v(5.3),0.1);riseLine([['de',CREAM,300],['diseño,',GOLD,'italic 500',SERIF]],W/2,H*0.12+130,120,t,v(6.0),0.1)});
+// S4 the area that grows the most
+scene(v(6.95),v(9.9),t=>{const k=pr(t,v(6.95),v(9.9));photo('night',lerp(1.1,1.22,eo(k)),.5,.5);ctx.fillStyle='rgba(4,8,12,0.55)';ctx.fillRect(0,0,W,H);grid(t,0.5);
+  const pts=[[0.08,0.78],[0.25,0.72],[0.4,0.74],[0.55,0.6],[0.7,0.55],[0.85,0.38],[0.94,0.3]];const p=eio(pr(t,v(7.5),v(8.9)));
+  ctx.save();ctx.lineWidth=8;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=GOLD;ctx.shadowColor='rgba(217,178,106,0.9)';ctx.shadowBlur=24;ctx.beginPath();const n=(pts.length-1)*p;let last=pts[0];ctx.moveTo(pts[0][0]*W,pts[0][1]*H);
+  for(let i=1;i<pts.length;i++){if(i<=n){ctx.lineTo(pts[i][0]*W,pts[i][1]*H);last=pts[i]}else{const f=n-(i-1);if(f>0){const x=lerp(pts[i-1][0],pts[i][0],f),y=lerp(pts[i-1][1],pts[i][1],f);ctx.lineTo(x*W,y*H);last=[x,y]}break}}ctx.stroke();ctx.restore();
+  if(p>0){const g=ctx.createLinearGradient(0,H*0.3,0,H*0.82);g.addColorStop(0,'rgba(217,178,106,0.22)');g.addColorStop(1,'rgba(217,178,106,0)');ctx.save();ctx.globalAlpha=p;ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(pts[0][0]*W,H*0.82);ctx.lineTo(pts[0][0]*W,pts[0][1]*H);for(let i=1;i<pts.length;i++){if(i<=n)ctx.lineTo(pts[i][0]*W,pts[i][1]*H)}ctx.lineTo(last[0]*W,last[1]*H);ctx.lineTo(last[0]*W,H*0.82);ctx.closePath();ctx.fill();ctx.restore();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(last[0]*W,last[1]*H,12,0,7);ctx.fill();const r=((t*1.5)%1);ctx.strokeStyle=`rgba(243,221,170,${1-r})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(last[0]*W,last[1]*H,12+r*50,0,7);ctx.stroke()}
+  riseLine([['en',CREAM,300],['una',CREAM,300],['de',CREAM,300],['las',CREAM,300],['zonas',CREAM,800]],W/2,H*0.13,84,t,v(6.95),0.07);
+  riseLine([['que',CREAM,300],['más',CREAM,800],['crece',GOLD,'italic 500',SERIF]],W/2,H*0.13+125,120,t,v(7.9),0.1);
+  riseLine([['de',CREAM,300],['Santa',CREAM,800],['Cruz.',CREAM,800]],W/2,H*0.9,84,t,v(8.85),0.1)});
+// S5 live or invest (toggle)
+scene(v(9.9),v(13.5),t=>{const sw=eback(pr(t,v(11.6),v(12.05)));const wipe=eio(pr(t,v(11.6),v(12.2)));
+  photo('liv80',lerp(1.2,1.1,pr(t,v(9.9),v(12))),.45,.5);darken(1,.6,.7);
+  if(wipe>0){ctx.save();ctx.beginPath();ctx.rect(W*(1-wipe),0,W,H);ctx.clip();photo('tower_night',lerp(1.25,1.1,pr(t,v(11.6),v(13.5))),.5,.45);darken(1,.6,.75);ctx.restore();ctx.fillStyle=GOLD;if(wipe<1)ctx.fillRect(W*(1-wipe)-3,0,6,H)}
+  popIn(t,v(10.0),W/2,H*0.5,()=>{const w=700,h=140,x=W/2-w/2,y=H*0.5-h/2;glass(x,y,w,h,70,{fill:'rgba(10,10,12,0.55)'});
+    const kx=lerp(x+10,x+w/2,cl(sw,0,1.08));ctx.save();ctx.shadowColor='rgba(217,178,106,0.7)';ctx.shadowBlur=30;const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#F2D69A');g.addColorStop(1,'#C9984C');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(kx,y+10,w/2-10,h-20,60);ctx.fill();ctx.restore();
+    txt('VIVIR',x+w/4,y+h/2+14,40,sw<0.5?'#16110a':'rgba(255,255,255,0.7)',700,'center',0.14);txt('INVERTIR',x+3*w/4,y+h/2+14,40,sw>=0.5?'#16110a':'rgba(255,255,255,0.7)',700,'center',0.14)},{from:0.7});
+  riseLine([['Hecha',CREAM,800],['para',CREAM,300]],W/2,H*0.17,96,t,v(10.0),0.1,'center',v(11.5));riseLine([['vivir…',GOLD,'italic 500',SERIF]],W/2,H*0.17+140,130,t,v(10.6),0.1,'center',v(11.5));
+  riseLine([['o',CREAM,300],['para',CREAM,300],['invertir',CREAM,800]],W/2,H*0.17,96,t,v(11.7),0.1);riseLine([['con',CREAM,300],['cabeza.',GOLD,'italic 500',SERIF]],W/2,H*0.17+140,130,t,v(12.5),0.1)});
+// S6 first come, first choose: unit grid + selection
+const COLS=5,ROWS=8,PICK=[3,2];
+scene(v(13.5),v(16.6),t=>{bgBlue();grid(t,0.6);const cw=150,chh=118,gx=W/2-(COLS*cw+(COLS-1)*20)/2,gy=H*0.27;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const t0=v(13.6)+(r+c)*0.035;const k=eback(pr(t,t0,t0+0.4));if(k<=0)continue;const x=gx+c*(cw+20),y=gy+r*(chh+18);const pick=r===PICK[1]&&c===PICK[0];const sel=pick?eback(pr(t,v(15.3),v(15.7))):0;
+    ctx.save();ctx.translate(x+cw/2,y+chh/2);ctx.scale(k*(1+sel*0.12),k*(1+sel*0.12));ctx.globalAlpha=cl(k);
+    if(sel>0){ctx.shadowColor='rgba(217,178,106,0.9)';ctx.shadowBlur=50*cl(sel)}ctx.fillStyle=sel>0.5?'rgba(217,178,106,0.95)':'rgba(255,255,255,0.06)';ctx.strokeStyle=sel>0?GOLD:'rgba(243,221,170,0.3)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-cw/2,-chh/2,cw,chh,22);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+    if(sel>0.5)icon('check',-26,-26,52,'#16110a',5);ctx.restore()}
+  // cursor flies to the chosen cell
+  const cx=gx+PICK[0]*(cw+20)+cw/2,cy=gy+PICK[1]*(chh+18)+chh/2;const m=eio(pr(t,v(14.6),v(15.25)));if(m>0){const px=lerp(W*0.15,cx+22,m),py=lerp(H*0.86,cy+26,m);const tap=pr(t,v(15.25),v(15.6));
+    if(tap>0&&tap<1){ctx.strokeStyle=`rgba(255,240,205,${1-tap})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,60+tap*140,0,7);ctx.stroke()}
+    ctx.save();ctx.translate(px,py);shadowOn(20,.5,8);ctx.fillStyle='rgba(255,255,255,0.92)';ctx.beginPath();ctx.arc(0,0,28*(1-0.15*Math.sin(tap*Math.PI)),0,7);ctx.fill();ctx.restore()}
+  riseLine([['Y',CREAM,300],['los',CREAM,300],['que',CREAM,300],['llegan',CREAM,800]],W/2,H*0.1,88,t,v(13.65),0.08);riseLine([['primero,',GOLD,'italic 500',SERIF]],W/2,H*0.1+120,116,t,v(14.4),0.1);
+  lightBar('eligen primero.',H*0.88,t,v(15.25),v(16.45),{size:84})});
+// S7 Westgate reveal
+scene(v(16.6),v(18.15),t=>{const k=pr(t,v(16.6),v(18.15));photo('tower_night',lerp(1.22,1.1,eo(k)),.5,.4,0,lerp(20,-30,k));darken(1,1.3,.7);ctx.fillStyle='rgba(4,6,9,0.3)';ctx.fillRect(0,0,W,H);
+  wire(1,W/2,H*0.84,H*0.34,0.35*(1-eio(pr(t,v(16.6),v(17.4)))));westgateLogo(W/2,H*0.22,780,t,v(16.7),v(17.55))});
+// S8 backed by Realty ONE Group
+scene(v(18.15),v(20.4),t=>{bgBlue();grid(t,0.4);dust(t,0.5);
+  riseLine([['con',CREAM,300],['el',CREAM,300],['respaldo',CREAM,800],['de',CREAM,300]],W/2,H*0.38,88,t,v(18.15),0.09);
+  rogLogo(W/2,H*0.45,860,t,v(18.95),v(19.5));
+  const a=eo(pr(t,v(19.7),v(20.2)));ctx.save();ctx.globalAlpha=a;txt('DESDE 2024, TAMBIÉN EN BOLIVIA',W/2,H*0.64,30,GOLDL,600,'center',0.22);ctx.restore();rule(W/2,H*0.6,420,t,v(19.6),0.6,GOLD,2)});
+// S9 CTA
+scene(v(20.4),DUR,t=>{bgBlue();grid(t,0.5);photo('tower_night',1.35,.5,.3,0,0,0.18,20);dust(t,0.45);
+  westgateLogo(W/2,H*0.08,360,t,v(20.4)-3,-9);
+  riseLine([['Enterate',CREAM,800]],W/2,H*0.36,128,t,v(20.5),0.1);riseLine([['antes',GOLD,'italic 500',SERIF],['que',GOLD,'italic 500',SERIF],['nadie…',GOLD,'italic 500',SERIF]],W/2,H*0.36+150,112,t,v(21.2),0.1);
+  ctaButton('Ver en el link',H*0.6,t,v(22.3),{tap:v(23.5)});
+  rogLogo(W/2,H*0.8,520,t,v(20.6),v(21.8));{const a=eo(pr(t,v(21.0),v(21.6)));ctx.save();ctx.globalAlpha=a*0.85;txt('DESDE 2024, TAMBIÉN EN BOLIVIA',W/2,H*0.8+170,26,GOLDL,600,'center',0.22);ctx.restore()}});
+TR=[[v(3.4),'blur'],[v(5.2),'flash'],[v(6.95),'zoom'],[v(9.9),'whipU'],[v(13.5),'blur'],[v(16.6),'flash'],[v(18.15),'blur'],[v(20.4),'zoom']];
+function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),type,g});
+  add(0.05,'swell',0.6);add(v(0.0),'pop',0.4);
+  for(let i=0;i<FL;i++)add(v(0.7)+(v(3.2)-v(0.7))*eio((i+0.5)/FL)*0.98,'tick',0.5);add(v(0.7),'scan',0.8);add(v(1.8),'notif',0.9);
+  TR.forEach(([w,ty])=>add(w-0.14,ty==='flash'?'swish':'whoosh',ty==='blur'?0.45:0.85));
+  add(v(3.55),'card',0.8);for(let i=0;i<7;i++)add(v(3.7)+i*0.07,'key',0.6);add(v(4.1),'lock',1.0);add(v(4.38),'shimmer',0.6);
+  add(v(5.35),'scan',1.0);add(v(6.0),'shimmer',0.6);add(v(7.5),'rise',0.8);add(v(8.9),'ok',0.6);
+  add(v(10.0),'pop',0.7);add(v(11.6),'toggle',1.0);add(v(12.5),'shimmer',0.5);
+  for(let i=0;i<12;i++)add(v(13.6)+i*0.035,'tick',0.35);add(v(14.6),'swish',0.5);add(v(15.25),'click',1.0);add(v(15.3),'ok',0.9);add(v(15.25),'rise',0.6);
+  add(v(16.7),'boom',1.0);add(v(17.55),'shimmer',0.9);add(v(18.95),'sparkle',0.9);add(v(19.5),'shimmer',0.7);
+  add(v(22.3),'pop',0.9);add(v(23.5),'click',1.0);add(v(23.52),'ok',0.6);
+  return {dur:DUR,events:ev.sort((a,b)=>a.t-b.t)}}
+window.events=events;
+window.ready=boot(['facade_dusk','night','liv80','tower_night']);
+</script></body></html>

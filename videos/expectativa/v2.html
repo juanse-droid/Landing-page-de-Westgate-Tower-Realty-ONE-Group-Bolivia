@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const V0=0.5,DUR=31.0;</script>
+<script src="core.js"></script>
+<script>
+// V2 · "Despertar" — dawn light, soft cinematic
+LEGAL=[v(1.8),v(25.5)];
+function timeChip(label,sub,ic,cx,cy,t,t0,o={}){popIn(t,t0,cx,cy,()=>{const w=o.w||560,h=150;glass(cx-w/2,cy-h/2,w,h,48,{fill:'rgba(16,14,12,0.5)'});
+  ctx.fillStyle='rgba(217,178,106,0.18)';ctx.beginPath();ctx.arc(cx-w/2+80,cy,46,0,7);ctx.fill();icon(ic,cx-w/2+80-26,cy-26,52,GOLDL,3.2);
+  txt(label,cx-w/2+150,cy+(sub?-4:14),sub?46:44,'#fff',700,'left',-0.02);if(sub)txt(sub,cx-w/2+150,cy+42,30,'rgba(255,255,255,0.65)',500,'left',0)},{dy:60,from:0.7,dur:0.55,out:o.out})}
+// S1 alarm + eyes opening
+scene(0,v(1.8),t=>{const open=eio(pr(t,v(0.35),v(1.6)));photo('bed80a',lerp(1.3,1.15,open),.62,.5,0,0,1,lerp(26,6,open),`brightness(${lerp(0.5,1.0,open)})`);leak(W*0.8,H*0.3,900,0.35*open,'255,200,150');darken(open,0.1,1.25);
+  const gap=H*0.5*open;ctx.fillStyle='#000';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,H/2-gap);ctx.quadraticCurveTo(W/2,H/2-gap*1.25,0,H/2-gap);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(W,H);ctx.lineTo(W,H/2+gap);ctx.quadraticCurveTo(W/2,H/2+gap*1.25,0,H/2+gap);ctx.closePath();ctx.fill();
+  popIn(t,v(-0.35),W/2,H*0.5,()=>{ctx.save();ctx.translate(0,-lerp(0,H*0.24,eio(pr(t,v(0.5),v(1.2)))));
+    glass(W/2-300,H*0.5-120,600,240,60,{fill:'rgba(12,11,10,0.6)'});icon('sun',W/2-230,H*0.5-46,92,GOLDL,3);txt('06:30',W/2-110,H*0.5+34,118,'#fff',700,'left',-0.04);ctx.restore()},{from:0.75,dur:0.6});
+  riseLine([['¿Te',CREAM,300],['imaginás',CREAM,800]],W/2,H*0.62,100,t,v(0.0),0.12);
+  blurWord('despertar…',W/2,H*0.62+170,160,t,v(0.62),{font:SERIF,weight:'italic 500',color:GOLDL,glow:'rgba(255,215,160,0.6)'})});
+// S2 the whole city at your feet
+scene(v(1.8),v(4.2),t=>{const k=pr(t,v(1.8),v(4.2));photo('night',lerp(1.32,1.1,eo(k)),lerp(.42,.56,eio(k)),.55,0,lerp(-60,40,eio(k)));darken(1,.75,.6);leak(W*0.9,H*0.08,900,0.35,'255,180,130');
+  riseLine([['con',CREAM,300],['toda',CREAM,300],['la',CREAM,300],['ciudad',CREAM,800]],W/2,H*0.14,92,t,v(1.84),0.1);
+  riseLine([['a',CREAM,300],['tus',CREAM,300],['pies?',GOLDL,'italic 500',SERIF]],W/2,H*0.14+140,130,t,v(3.1),0.1)});
+// S3 curtain opens
+scene(v(4.2),v(5.8),t=>{const k=pr(t,v(4.2),v(5.8));photo('bed80a',lerp(1.25,1.12,eo(k)),.75,.5,0,0,1,0,'brightness(1.05)');leak(W*0.85,H*0.35,900,0.4,'255,215,170');darken(1,0.1,1.1);
+  const op=eio(pr(t,v(4.55),v(5.6)));const pw=W/2*(1-op)+30;
+  const curtain=(x,w,dir)=>{if(w<=2)return;ctx.save();ctx.beginPath();ctx.rect(x,0,w,H);ctx.clip();const n=9;for(let i=0;i<n;i++){const fx=x+(w/n)*i;const g=ctx.createLinearGradient(fx,0,fx+w/n,0);g.addColorStop(0,'#cfc4b3');g.addColorStop(.5,'#efe7da');g.addColorStop(1,'#b9ad9b');ctx.fillStyle=g;ctx.fillRect(fx,0,w/n+1,H)}
+    ctx.globalCompositeOperation='multiply';ctx.fillStyle='rgba(120,100,80,0.35)';ctx.fillRect(x,0,w,H);ctx.restore();
+    ctx.fillStyle='rgba(0,0,0,0.25)';ctx.fillRect(dir>0?x+w-8:x,0,8,H)};
+  curtain(0,pw,1);curtain(W-pw,pw,-1);
+  riseLine([['Abrís',CREAM,800],['la',CREAM,300],['cortina.',CREAM,300]],W/2,H*0.84,96,t,v(4.4),0.12)});
+// S4 Luz (bloom)
+scene(v(5.8),v(6.85),t=>{const k=pr(t,v(5.8),v(6.85));photo('liv80',lerp(1.2,1.12,k),.4,.5,0,0,1,6,`brightness(${lerp(1.9,1.35,eo(k))}) saturate(0.7)`);leak(W*0.75,H*0.3,1300,0.9,'255,236,205');
+  for(let i=0;i<7;i++){ctx.save();ctx.globalCompositeOperation='screen';ctx.translate(W*0.95,-80);ctx.rotate(0.6+i*0.13+Math.sin(t+i)*0.02);const g=ctx.createLinearGradient(0,0,0,H*1.6);g.addColorStop(0,'rgba(255,240,210,0.22)');g.addColorStop(1,'rgba(255,240,210,0)');ctx.fillStyle=g;ctx.fillRect(-18-i*6,0,36+i*12,H*1.6);ctx.restore()}
+  blurWord('Luz.',W/2,H*0.56,260,t,v(5.95),{font:SERIF,weight:'italic 500',color:'#2a1d0c',from:1.6,dur:0.8})});
+// S5 Silencio (quiet, desaturated, slow)
+scene(v(6.85),v(8.0),t=>{const k=pr(t,v(6.85),v(8.0));photo('pool',lerp(1.12,1.16,k),.45,.5,0,0,1,0,'saturate(0.55) brightness(0.9)');ctx.fillStyle='rgba(10,12,14,0.35)';ctx.fillRect(0,0,W,H);
+  const a=eo(pr(t,v(6.95),v(7.5)));ctx.save();ctx.globalAlpha=a;ctx.filter=`blur(${(1-a)*10}px)`;txt('Silencio.',W/2,H*0.53,104,'#fff',300,'center',0.28*a+0.05);ctx.restore();rule(W/2,H*0.53+60,160,t,v(7.2),0.8,'rgba(243,221,170,0.8)',2)});
+// S6 panorama: Santa Cruz, entera, frente a vos
+scene(v(8.0),v(11.6),t=>{const k=pr(t,v(8.0),v(11.6));photo('night',1.02,lerp(0.12,0.88,eio(k)),.5);darken(1,.6,.75);leak(W*0.5,H*0.12,900,0.25,'255,190,140');
+  riseLine([['Y',CREAM,300],['Santa',CREAM,800],['Cruz,',CREAM,800]],W/2,H*0.2,110,t,v(8.16),0.12);
+  riseLine([['entera,',CREAM,300]],W/2,H*0.2+130,96,t,v(9.5),0.1);
+  riseLine([['frente',CREAM,300],['a',CREAM,300],['vos.',GOLDL,'italic 500',SERIF]],W/2,H*0.8,120,t,v(10.3),0.12)});
+// S7 morning pool
+scene(v(11.6),v(13.9),t=>{const k=pr(t,v(11.6),v(13.9));photo('pool',lerp(1.25,1.1,eo(k)),.5,.5,lerp(60,-60,k));darken(1,.5,.7);leak(W*0.2,H*0.1,900,0.35,'255,210,160');
+  timeChip('07:15','Antes del trabajo','sun',W/2,H*0.2,t,v(11.7),{w:620});
+  riseLine([['Bajás',CREAM,800],['a',CREAM,300],['la',CREAM,300]],W/2,H*0.76,92,t,v(11.76),0.1);riseLine([['piscina.',GOLDL,'italic 500',SERIF]],W/2,H*0.76+130,130,t,v(12.3),0.1)});
+// S8 cowork
+scene(v(13.9),v(17.1),t=>{const k=pr(t,v(13.9),v(17.1));photo('cowork',lerp(1.2,1.08,eo(k)),.45,.5,lerp(-40,40,k));darken(1,.5,.75);
+  riseLine([['Trabajás',CREAM,800],['desde',CREAM,300]],W/2,H*0.13,92,t,v(14.15),0.1);riseLine([['el',CREAM,300],['cowork,',GOLDL,'italic 500',SERIF]],W/2,H*0.13+125,120,t,v(14.9),0.1);
+  timeChip('09:00 · Reunión','Cowork del edificio','laptop',W/2,H*0.62,t,v(14.4),{w:660,out:v(15.65)});
+  timeChip('Sin salir de casa',null,'home',W/2,H*0.62,t,v(15.75),{w:660});
+  });
+// S9 night: the city lights up for you
+const LIGHTS=(()=>{const R=rng(23);return Array.from({length:90},()=>({x:0.3+R()*0.42,y:0.22+R()*0.6,t:R(),r:2+R()*4}))})();
+scene(v(17.1),v(21.0),t=>{const k=pr(t,v(17.1),v(21.0));const on=eio(pr(t,v(19.0),v(19.9)));photo('tower_night',lerp(1.25,1.1,eo(k)),.5,lerp(.55,.4,k),0,0,1,0,`brightness(${lerp(0.45,1.05,on)})`);darken(1,.6,.75);
+  if(on>0)LIGHTS.forEach(l=>{const p=pr(on,l.t*0.7,l.t*0.7+0.3);if(p<=0)return;const tw2=0.6+0.4*Math.sin(t*5+l.t*20);ctx.save();ctx.globalCompositeOperation='screen';const g=ctx.createRadialGradient(l.x*W,l.y*H,0,l.x*W,l.y*H,l.r*5);g.addColorStop(0,`rgba(255,220,160,${0.9*p*tw2})`);g.addColorStop(1,'rgba(255,220,160,0)');ctx.fillStyle=g;ctx.fillRect(l.x*W-40,l.y*H-40,80,80);ctx.restore()});
+  timeChip('20:30',null,'moon',W/2,H*0.45,t,v(17.3),{w:420,out:v(18.3)});
+  riseLine([['Y',CREAM,300],['a',CREAM,300],['la',CREAM,300],['noche,',CREAM,800]],W/2,H*0.13,92,t,v(17.25),0.08,'center',v(18.25));
+  riseLine([['la',CREAM,300],['ciudad',CREAM,800],['se',CREAM,300],['enciende',CREAM,800]],W/2,H*0.13,88,t,v(18.35),0.09);
+  riseLine([['solo',CREAM,300],['para',CREAM,300],['vos.',GOLDL,'italic 500',SERIF]],W/2,H*0.84,124,t,v(19.75),0.12)});
+// S10 dream -> snap
+scene(v(21.0),v(23.8),t=>{const snap=pr(t,v(22.9),v(23.15));const bl=lerp(22,0,eo5(snap));photo('liv80',lerp(1.3,1.18,pr(t,v(21.0),v(23.8))),.45,.5,0,0,1,bl,`brightness(${lerp(0.7,0.85,snap)}) saturate(${lerp(0.6,1.05,snap)})`);ctx.fillStyle=`rgba(8,8,10,${lerp(0.25,0.45,snap)})`;ctx.fillRect(0,0,W,H);
+  dust(t,0.6*(1-snap),0.6);if(snap<1)leak(W/2,H*0.45,900,0.3*(1-snap),'255,225,190');
+  const a=eo(pr(t,v(21.2),v(21.8)))*(1-eio(pr(t,v(22.85),v(23.05))));ctx.save();ctx.globalAlpha=a;ctx.filter=`blur(${(1-a)*8+2*Math.sin(t*3)**2}px)`;txt('Esto no es',W/2,H*0.46,96,CREAM,300,'center',0.02);txt('un sueño.',W/2,H*0.46+120,130,CREAM,'italic 500','center',-0.02,SERIF);ctx.restore();
+  flash(0.55*(1-pr(t,v(22.9),v(23.25)))*(t>v(22.9)?1:0));
+  riseLine([['Tiene',CREAM,800]],W/2,H*0.44,130,t,v(22.95),0.1);riseLine([['nombre.',GOLDL,'italic 500',SERIF]],W/2,H*0.44+150,150,t,v(23.3),0.1)});
+// S11 Westgate logo over the tower at sunset
+scene(v(23.8),v(25.5),t=>{const k=pr(t,v(23.8),v(25.5));photo('aerial',lerp(1.18,1.06,eo(k)),.5,.35,0,lerp(30,-30,k));darken(1,1.4,.7);ctx.fillStyle='rgba(6,5,4,0.32)';ctx.fillRect(0,0,W,H);leak(W*0.2,H*0.12,800,0.3);
+  westgateLogo(W/2,H*0.22,780,t,v(23.95),v(24.9))});
+// S12 CTA
+scene(v(25.5),DUR,t=>{bgInk('#17120c','#030303');photo('aerial',1.35,.5,.3,0,0,0.25,20);dust(t,0.45);leak(W/2,H*0.3,700,0.2,'255,200,150');
+  westgateLogo(W/2,H*0.08,360,t,v(25.5)-3,-9);
+  riseLine([['Pedí',CREAM,800],['tu',CREAM,300]],W/2,H*0.36,120,t,v(25.6),0.1);riseLine([['visita',GOLDL,'italic 500',SERIF],['privada',GOLDL,'italic 500',SERIF]],W/2,H*0.36+150,120,t,v(26.1),0.12);
+  ctaButton('Agendar en el link',H*0.6,t,v(27.2),{tap:v(28.5)});
+  rogLogo(W/2,H*0.8,520,t,v(25.7),v(27.0));{const a=eo(pr(t,v(26.4),v(26.4)+0.6));ctx.save();ctx.globalAlpha=a*0.85;txt('DESDE 2024, TAMBIÉN EN BOLIVIA',W/2,H*0.8+170,26,GOLDL,600,'center',0.22);ctx.restore()}});
+TR=[[v(1.8),'blur'],[v(4.2),'zoom'],[v(5.8),'flash'],[v(6.85),'blur',0.25],[v(8.0),'whipL'],[v(11.6),'whipU'],[v(13.9),'whipL'],[v(17.1),'blur'],[v(21.0),'blur',0.25],[v(23.8),'flash'],[v(25.5),'zoom']];
+function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),type,g});
+  add(0.0,'alarm',0.9);add(v(0.35),'swell',0.7);add(v(0.62),'shimmer',0.7);
+  TR.forEach(([w,ty])=>add(w-0.14,ty==='flash'?'swish':'whoosh',ty==='blur'?0.45:0.8));
+  add(v(3.1),'pop',0.5);add(v(4.55),'curtain',1.0);add(v(5.9),'bloom',1.0);add(v(6.9),'hush',1.0);add(v(7.2),'tick',0.4);
+  add(v(8.16),'swell',0.5);add(v(10.3),'shimmer',0.6);add(v(11.7),'notif',0.9);add(v(12.3),'pop',0.5);
+  add(v(14.4),'notif',0.9);add(v(15.65),'swish',0.5);add(v(15.75),'pop',0.8);add(v(17.3),'notif',0.7);
+  for(let i=0;i<14;i++)add(v(19.0)+i*0.065,'twinkle',0.55);add(v(19.0),'rise',0.7);add(v(19.75),'shimmer',0.7);
+  add(v(21.1),'dream',1.0);add(v(22.9),'boom',0.9);add(v(23.3),'shimmer',0.6);
+  add(v(23.95),'boom',1.0);add(v(24.9),'shimmer',0.9);add(v(25.7),'sparkle',0.8);add(v(27.0),'shimmer',0.6);add(v(27.2),'pop',0.9);add(v(28.5),'click',1.0);add(v(28.52),'ok',0.6);
+  return {dur:DUR,events:ev.sort((a,b)=>a.t-b.t)}}
+window.events=events;
+window.ready=boot(['bed80a','night','liv80','pool','cowork','tower_night','aerial']);
+</script></body></html>

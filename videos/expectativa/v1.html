@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const V0=0.5,DUR=32.2;</script>
+<script src="core.js"></script>
+<script>
+// V1 · "Aguinaldo" — warm gold, UI-driven
+LEGAL=[v(11.3),v(26.75)];
+// S1 notification + "aguinaldo…"
+scene(0,v(2.0),t=>{bgInk('#1a1610','#050505');dust(t,0.55);leak(W*0.5,H*0.2,900,0.18);
+  popIn(t,v(0.45),W/2,H*0.25,()=>{glass(90,H*0.25-100,900,200,44);ctx.fillStyle='rgba(217,178,106,0.16)';ctx.beginPath();ctx.arc(200,H*0.25,58,0,7);ctx.fill();icon('bank',200-30,H*0.25-30,60,GOLDL,3.4);
+    txt('Aguinaldo depositado',290,H*0.25-10,44,'#fff',700,'left',-0.02);txt('Tu cuenta · ahora',290,H*0.25+46,32,'rgba(255,255,255,0.62)',500,'left',0);
+    const ck=eback(pr(t,v(1.0),v(1.35)));if(ck>0){ctx.save();ctx.translate(900,H*0.25);ctx.scale(ck,ck);ctx.fillStyle=GOLD;ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fill();icon('check',-20,-20,40,'#141008',5);ctx.restore()}},{dy:-140,from:0.8,dur:0.6});
+  riseLine([['¿Y',CREAM,300],['si',CREAM,300],['este',CREAM,300]],W/2,H*0.53,96,t,v(0.0),0.1);
+  blurWord('aguinaldo…',W/2,H*0.53+190,168,t,v(0.72),{font:SERIF,weight:'italic 500',color:GOLD,glow:'rgba(217,178,106,0.55)'})});
+// S2 regalos fly away -> para siempre
+const GIFTS=[[-300,-60,-14],[-150,-150,8],[0,-40,-4],[150,-150,10],[300,-60,-8]];
+scene(v(2.0),v(5.9),t=>{bgInk('#18130d','#050505');dust(t,0.5);
+  riseLine([['no',CREAM,300],['se',CREAM,300],['va',CREAM,300],['en',CREAM,300],['regalos,',CREAM,800]],W/2,H*0.24,86,t,v(2.0),0.08,'center',v(3.5));
+  GIFTS.forEach((g,i)=>{const t0=v(2.1)+i*0.09;const k=eback(pr(t,t0,t0+0.45));if(k<=0)return;const fly=eio(pr(t,v(3.3)+i*0.04,v(3.95)+i*0.04));if(fly>=1)return;
+    const ang=Math.atan2(g[1]-60,g[0]||1);const fx=g[0]+Math.cos(ang)*900*fly,fy=g[1]+Math.sin(ang)*900*fly-fly*300;const bob=Math.sin(t*3+i)*10;
+    ctx.save();ctx.globalAlpha=cl(k)*(1-fly);ctx.translate(W/2+fx,H*0.47+fy+bob);ctx.rotate((g[2]+fly*90*(i%2?1:-1))*Math.PI/180);ctx.scale(k*(1-fly*0.5),k*(1-fly*0.5));if(fly>0)ctx.filter=`blur(${fly*16}px)`;
+    glass(-90,-90,180,180,40,{sh:30,shy:12});icon('gift',-48,-52,96,GOLDL,3);ctx.restore()});
+  riseLine([['sino',CREAM,300],['en',CREAM,300],['algo',CREAM,800],['que',CREAM,300],['dure',CREAM,800]],W/2,H*0.43,84,t,v(3.56),0.1);
+  lightBar('para siempre',H*0.58,t,v(4.85),v(5.65),{size:92})});
+// S3 every year: "el próximo"
+const YEARS=['2023','2024','2025'];
+function yearCard(yr,cx,cy,sc,a,glow=0,label='DICIEMBRE'){if(glow>0){ctx.save();ctx.globalAlpha=a;leak(cx,cy,560,0.3*glow*Math.min(1,sc[0]),'240,200,120');ctx.restore()}ctx.save();ctx.globalAlpha=a;ctx.translate(cx,cy);ctx.scale(sc[0],sc[1]);
+  glass(-270,-330,540,660,46,{fill:glow>0?'rgba(30,24,14,0.7)':'rgba(18,16,14,0.62)'});ctx.save();ctx.beginPath();ctx.roundRect(-270,-330,540,140,[46,46,0,0]);ctx.fillStyle=glow>0?'rgba(217,178,106,0.95)':'rgba(217,178,106,0.22)';ctx.fill();ctx.restore();
+  txt(label,0,-245,40,glow>0?'#16110a':GOLDL,700,'center',0.18);
+  if(glow>0){ctx.shadowColor='rgba(217,178,106,0.7)';ctx.shadowBlur=50}txt(yr,0,90,200,glow>0?GOLDL:'rgba(255,255,255,0.88)',800,'center',-0.04);ctx.shadowBlur=0;ctx.restore()}
+scene(v(5.9),v(8.6),t=>{bgInk('#15120e','#040404');dust(t,0.4);
+  riseLine([['Cada',CREAM,300],['año',CREAM,800],['decís:',CREAM,300]],W/2,H*0.17,90,t,v(6.1),0.11);
+  const flips=[v(6.16),v(6.6),v(7.05)];let idx=-1;flips.forEach((f,i)=>{if(t>=f)idx=i});
+  if(idx>=0){const f=flips[idx];const k=pr(t,f,f+0.32);const sy=k<0.5?1-eio(k*2)*0.9:lerp(0.1,1,eback((k-0.5)*2));yearCard(YEARS[idx],W/2,H*0.5,[1,sy],1)}
+  // "el próximo" stamp crossing the year
+  const st=pr(t,v(7.52),v(7.85));if(st>0){ctx.save();ctx.translate(W/2,H*0.53);ctx.rotate(-0.12);const sc=lerp(2,1,eo5(st));ctx.scale(sc,sc);ctx.globalAlpha=cl(st*2);ctx.strokeStyle='rgba(240,110,90,0.9)';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-230,10);ctx.lineTo(230,-10);ctx.stroke();ctx.restore()}
+  blurWord('“el próximo”.',W/2,H*0.86,116,t,v(7.5),{font:SERIF,weight:'italic 500',color:GOLD})});
+// S4 this december is different
+scene(v(8.6),v(11.3),t=>{bgInk('#1d170e','#050505');dust(t,0.7,1.4);leak(W/2,H*0.48,800,0.22*eo(pr(t,v(9.36),v(9.9))),'240,200,120');
+  riseLine([['Pero',CREAM,300],['este',CREAM,800]],W/2,H*0.17,96,t,v(8.72),0.12);
+  const k=eel(pr(t,v(9.3),v(10.1)));if(k>0)yearCard('2026',W/2,H*0.48,[k,k],cl(pr(t,v(9.3),v(9.45))),1,'DICIEMBRE');
+  for(let i=0;i<10;i++){const a=i*Math.PI/5+t*0.4,p=pr(t,v(9.5),v(10.6));if(p<=0||p>=1)continue;const r=320+p*380;ctx.fillStyle=`rgba(243,221,170,${(1-p)*0.9})`;ctx.beginPath();ctx.arc(W/2+Math.cos(a)*r,H*0.48+Math.sin(a)*r,6,0,7);ctx.fill()}
+  riseLine([['es',CREAM,300]],W/2,H*0.79,80,t,v(10.08),0.1);lightBar('distinto.',H*0.86,t,v(10.4),v(11.2),{size:100})});
+// S5a frente a la Fexpocruz (aerial + pin)
+const TX=0.513,TY=0.345;
+scene(v(11.3),v(12.75),t=>{const k=pr(t,v(11.3),v(12.75));const zz=lerp(1.0,1.14,eo(k));photo('night',zz,.51,.5);darken(1,.65,.7);
+  const [px,py]=photoPt('night',zz,.51,.5,0,0,TX,TY);
+  const d=eback(pr(t,v(11.45),v(11.9)));if(d>0){ctx.save();ctx.translate(px,py-(1-cl(d))*220);ctx.fillStyle=GOLD;shadowOn(20,.5,6);ctx.beginPath();ctx.arc(0,-60,34,Math.PI*0.85,Math.PI*2.15);ctx.lineTo(0,0);ctx.closePath();ctx.fill();shadowOff();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(0,-60,12,0,7);ctx.fill();ctx.restore();
+    for(let i=0;i<2;i++){const r=((t*0.9+i*0.5)%1);ctx.strokeStyle=`rgba(217,178,106,${0.8*(1-r)})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(px,py,40+r*120,(40+r*120)*0.35,0,0,7);ctx.stroke()}}
+  riseLine([['Frente',CREAM,800],['a',CREAM,300],['la',CREAM,300]],W/2,H*0.13,92,t,v(11.4),0.1);
+  riseLine([['Fexpocruz',GOLD,'italic 500',SERIF]],W/2,H*0.13+128,132,t,v(11.92),0.1)});
+// S5b "se está levantando algo" — tower revealed from the dark
+scene(v(12.75),v(16.9),t=>{const k=pr(t,v(12.75),v(16.9));const z=lerp(1.22,1.06,eo(k));
+  photo('tower_night',z,.5,.45,0,0,1,14,'brightness(0.22)');
+  const rv=eio(pr(t,v(13.3),v(15.4)));if(rv>0){const yTop=H*(1-rv*1.05);ctx.save();ctx.beginPath();ctx.rect(0,yTop,W,H);ctx.clip();photo('tower_night',z,.5,.45);darken(1,.2,.7);ctx.restore();
+    const g=ctx.createLinearGradient(0,yTop-120,0,yTop+40);g.addColorStop(0,'rgba(243,221,170,0)');g.addColorStop(.75,'rgba(243,221,170,0.35)');g.addColorStop(1,'rgba(243,221,170,0)');ctx.fillStyle=g;ctx.fillRect(0,yTop-120,W,160);ctx.fillStyle='rgba(255,240,205,0.9)';ctx.fillRect(0,yTop,W,3)}
+  riseLine([['se',CREAM,300],['está',CREAM,300],['levantando',CREAM,800]],W/2,H*0.14,84,t,v(12.8),0.1,'center',v(14.1));
+  blurWord('algo',W/2,H*0.14+150,150,t,v(13.8),{font:SERIF,weight:'italic 500',color:GOLD,out:v(14.1),glow:'rgba(217,178,106,0.6)'});
+  riseLine([['que',CREAM,300],['va',CREAM,300],['a',CREAM,300],['cambiar',CREAM,800]],W/2,H*0.78,80,t,v(14.2),0.08);
+  riseLine([['cómo',CREAM,300],['vivís',CREAM,300],['Santa',GOLD,'italic 500',SERIF],['Cruz.',GOLD,'italic 500',SERIF]],W/2,H*0.78+104,80,t,v(15.25),0.1)});
+// S6 pool
+scene(v(16.9),v(18.75),t=>{const k=pr(t,v(16.9),v(18.75));photo('pool_night',lerp(1.22,1.08,eo(k)),.5,.6,0,lerp(40,-30,k));darken(1,.35,.8);leak(W*0.85-k*200,H*0.12,800,0.3);
+  riseLine([['Piscina',CREAM,800]],W/2,H*0.74,120,t,v(17.05),0.1);riseLine([['en',CREAM,300],['las',CREAM,300],['alturas.',GOLD,'italic 500',SERIF]],W/2,H*0.74+130,96,t,v(17.6),0.1)});
+// S7 spaces: photo cards fan in
+const CARDS=[['cowork',-250,-6,v(18.88)],['churras',250,6,v(19.12)],['lobby',0,0,v(19.4)]];
+scene(v(18.75),v(20.9),t=>{bgInk('#17130e','#040404');dust(t,0.45);
+  riseLine([['Espacios',CREAM,800]],W/2,H*0.15,110,t,v(18.85),0.1);riseLine([['pensados',CREAM,300]],W/2,H*0.15+118,90,t,v(19.5),0.1);
+  CARDS.forEach(([n,dx,rot,t0])=>{const k=eback(pr(t,t0,t0+0.55));if(k<=0)return;const drift=Math.sin(t*1.2+dx)*8;
+    ctx.save();ctx.globalAlpha=cl(pr(t,t0,t0+0.15));ctx.translate(W/2+dx*lerp(0.2,1,k),H*0.52+(1-cl(k))*300+drift);ctx.rotate(rot*Math.PI/180*k);ctx.scale(lerp(.7,1,k),lerp(.7,1,k));
+    shadowOn(60,.6,24);ctx.fillStyle='#000';ctx.beginPath();ctx.roundRect(-210,-280,420,560,36);ctx.fill();shadowOff();ctx.save();ctx.clip();photoRect(n,-210,-280,420,560,1.0+0.06*pr(t,t0,v(20.9)));ctx.restore();
+    ctx.strokeStyle='rgba(243,221,170,0.75)';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(-210,-280,420,560,36);ctx.stroke();ctx.restore()});
+  riseLine([['para',CREAM,300],['vos.',GOLD,'italic 500',SERIF]],W/2,H*0.86,120,t,v(20.2),0.1)});
+// S8 door opens: a place that is yours
+scene(v(20.9),v(23.9),t=>{const k=pr(t,v(20.9),v(23.9));photo('liv80',lerp(1.28,1.1,eo(k)),.5,.5);darken(1,.45,.75);leak(W/2,H*0.5,700,0.25*pr(t,v(21.6),v(22.6)));
+  const op=eio(pr(t,v(21.55),v(22.55)));const half=W/2*op;
+  const panel=(x0,dir)=>{ctx.save();const g=ctx.createLinearGradient(x0,0,x0+W/2,0);g.addColorStop(0,'#141210');g.addColorStop(1,'#0b0a09');ctx.fillStyle=g;ctx.fillRect(x0,0,W/2,H);
+    ctx.strokeStyle='rgba(217,178,106,0.25)';ctx.lineWidth=2;ctx.strokeRect(x0+60,180,W/2-120,H-360);ctx.fillStyle=GOLD;ctx.fillRect(dir>0?x0+W/2-6:x0,0,6,H);ctx.restore()};
+  if(op<1){panel(-half,1);panel(W/2+half,-1)}
+  const kk=eback(pr(t,v(21.04),v(21.4)));const ko=pr(t,v(21.55),v(21.85));if(kk>0&&ko<1){ctx.save();ctx.globalAlpha=1-ko;ctx.translate(W/2,H*0.5);ctx.scale(kk*(1+ko*0.6),kk*(1+ko*0.6));ctx.shadowColor='rgba(217,178,106,0.7)';ctx.shadowBlur=60;ctx.fillStyle='rgba(20,16,10,0.92)';ctx.beginPath();ctx.arc(0,0,92,0,7);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle=GOLD;ctx.lineWidth=3;ctx.stroke();
+    ctx.rotate(-eio(pr(t,v(21.25),v(21.55)))*Math.PI/2);icon('key',-48,-48,96,GOLDL,3.4);ctx.restore()}
+  riseLine([['Y',CREAM,300],['un',CREAM,300],['lugar',CREAM,800]],W/2,H*0.15,92,t,v(21.0),0.1);riseLine([['que,',CREAM,300],['por',CREAM,300],['fin,',CREAM,800]],W/2,H*0.15+112,92,t,v(21.75),0.1);
+  blurWord('es tuyo.',W/2,H*0.84,150,t,v(22.85),{font:SERIF,weight:'italic 500',color:GOLD,glow:'rgba(217,178,106,0.6)'})});
+// S9 logos
+scene(v(23.9),v(26.75),t=>{const k=pr(t,v(23.9),v(26.75));photo('facade_dusk',lerp(1.2,1.08,eo(k)),.5,.42,0,lerp(0,-50,k));darken(1,1.1,.85);ctx.fillStyle='rgba(6,5,4,0.28)';ctx.fillRect(0,0,W,H);leak(W*0.2+k*500,H*0.1,800,0.32);
+  westgateLogo(W/2,H*0.2,760,t,v(23.95),v(24.85));rogLogo(W/2,H*0.66,720,t,v(25.4),v(26.0))});
+// S10 CTA
+scene(v(26.75),DUR,t=>{bgInk('#15110b','#030303');photo('tower_night',1.35,.5,.3,0,0,0.25,20);dust(t,0.5);leak(W/2,H*0.34,700,0.2);
+  westgateLogo(W/2,H*0.08,360,t,v(26.75)-3,-9);
+  riseLine([['Descubrí',CREAM,800]],W/2,H*0.37,124,t,v(26.85),0.1);riseLine([['lo',CREAM,300],['que',CREAM,300],['viene…',GOLD,'italic 500',SERIF]],W/2,H*0.37+150,120,t,v(27.4),0.1);
+  ctaButton('Ver en el link',H*0.6,t,v(28.4),{tap:v(29.6)});
+  rogLogo(W/2,H*0.8,520,t,v(26.9),v(28.0));{const a=eo(pr(t,v(27.6),v(27.6)+0.6));ctx.save();ctx.globalAlpha=a*0.85;txt('DESDE 2024, TAMBIÉN EN BOLIVIA',W/2,H*0.8+170,26,GOLDL,600,'center',0.22);ctx.restore()}});
+TR=[[v(2.0),'blur'],[v(5.9),'whipU'],[v(8.6),'flash'],[v(11.3),'zoom'],[v(12.75),'blur'],[v(16.9),'whipL'],[v(18.75),'whipU'],[v(20.9),'blur'],[v(23.9),'flash'],[v(26.75),'zoom']];
+function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),type,g});
+  add(0.05,'swell',0.6);add(v(0.45),'notif',1.0);add(v(1.0),'ok',0.9);add(v(0.72),'shimmer',0.6);
+  TR.forEach(([w,ty])=>add(w-0.14,ty==='zoom'?'whoosh':ty==='flash'?'swish':'whoosh',ty==='blur'?0.5:0.85));
+  GIFTS.forEach((g,i)=>add(v(2.1)+i*0.09,'pop',0.55));add(v(3.3),'swish',0.9);add(v(4.85),'rise',0.8);add(v(5.0),'shimmer',0.7);
+  add(v(6.16),'flip',1);add(v(6.6),'flip',1);add(v(7.05),'flip',1);add(v(7.52),'stamp',1.0);
+  add(v(9.3),'boom',0.8);add(v(9.4),'sparkle',0.8);add(v(9.6),'sparkle',0.6);add(v(10.4),'rise',0.8);
+  add(v(11.45),'drop',0.9);add(v(11.95),'pop',0.6);add(v(13.3),'scan',0.9);add(v(13.8),'shimmer',0.8);add(v(15.4),'boom',0.6);
+  add(v(17.05),'pop',0.5);CARDS.forEach(c=>add(c[3],'card',0.9));add(v(20.2),'pop',0.5);
+  add(v(21.04),'pop',0.8);add(v(21.3),'lock',1.0);add(v(21.55),'door',1.0);add(v(22.85),'shimmer',0.8);
+  add(v(23.95),'boom',1.0);add(v(24.85),'shimmer',0.9);add(v(25.4),'sparkle',0.9);add(v(26.0),'shimmer',0.7);
+  add(v(28.4),'pop',0.9);add(v(29.6),'click',1.0);add(v(29.62),'ok',0.6);
+  return {dur:DUR,events:ev.sort((a,b)=>a.t-b.t)}}
+window.events=events;
+window.ready=boot(['night','tower_night','pool_night','cowork','churras','lobby','liv80','facade_dusk']);
+</script></body></html>
