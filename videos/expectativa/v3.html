@@ -84,13 +84,13 @@ scene(v(16.6),v(18.15),t=>{const k=pr(t,v(16.6),v(18.15));photo('tower_night',le
 scene(v(18.15),v(20.4),t=>{bgBlue();grid(t,0.4);dust(t,0.5);
   riseLine([['con',CREAM,300],['el',CREAM,300],['respaldo',CREAM,800],['de',CREAM,300]],W/2,H*0.38,88,t,v(18.15),0.09);
   rogLogo(W/2,H*0.45,860,t,v(18.95),v(19.5));
-  const a=eo(pr(t,v(19.7),v(20.2)));ctx.save();ctx.globalAlpha=a;txt('DESDE 2024, TAMBIÉN EN BOLIVIA',W/2,H*0.64,30,GOLDL,600,'center',0.22);ctx.restore();rule(W/2,H*0.6,420,t,v(19.6),0.6,GOLD,2)});
+  });
 // S9 CTA
 scene(v(20.4),DUR,t=>{bgBlue();grid(t,0.5);photo('tower_night',1.35,.5,.3,0,0,0.18,20);dust(t,0.45);
   westgateLogo(W/2,H*0.08,360,t,v(20.4)-3,-9);
   riseLine([['Enterate',CREAM,800]],W/2,H*0.36,128,t,v(20.5),0.1);riseLine([['antes',GOLD,'italic 500',SERIF],['que',GOLD,'italic 500',SERIF],['nadie…',GOLD,'italic 500',SERIF]],W/2,H*0.36+150,112,t,v(21.2),0.1);
   ctaButton('Ver en el link',H*0.6,t,v(22.3),{tap:v(23.5)});
-  rogLogo(W/2,H*0.8,520,t,v(20.6),v(21.8));{const a=eo(pr(t,v(21.0),v(21.6)));ctx.save();ctx.globalAlpha=a*0.85;txt('DESDE 2024, TAMBIÉN EN BOLIVIA',W/2,H*0.8+170,26,GOLDL,600,'center',0.22);ctx.restore()}});
+  rogLogo(W/2,H*0.8,520,t,v(20.6),v(21.8));});
 TR=[[v(3.4),'blur'],[v(5.2),'flash'],[v(6.95),'zoom'],[v(9.9),'whipU'],[v(13.5),'blur'],[v(16.6),'flash'],[v(18.15),'blur'],[v(20.4),'zoom']];
 function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),type,g});
   add(0.05,'swell',0.6);add(v(0.0),'pop',0.4);

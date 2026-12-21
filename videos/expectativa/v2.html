@@ -73,7 +73,7 @@ scene(v(25.5),DUR,t=>{bgInk('#17120c','#030303');photo('aerial',1.35,.5,.3,0,0,0
   westgateLogo(W/2,H*0.08,360,t,v(25.5)-3,-9);
   riseLine([['Pedí',CREAM,800],['tu',CREAM,300]],W/2,H*0.36,120,t,v(25.6),0.1);riseLine([['visita',GOLDL,'italic 500',SERIF],['privada',GOLDL,'italic 500',SERIF]],W/2,H*0.36+150,120,t,v(26.1),0.12);
   ctaButton('Agendar en el link',H*0.6,t,v(27.2),{tap:v(28.5)});
-  rogLogo(W/2,H*0.8,520,t,v(25.7),v(27.0));{const a=eo(pr(t,v(26.4),v(26.4)+0.6));ctx.save();ctx.globalAlpha=a*0.85;txt('DESDE 2024, TAMBIÉN EN BOLIVIA',W/2,H*0.8+170,26,GOLDL,600,'center',0.22);ctx.restore()}});
+  rogLogo(W/2,H*0.8,520,t,v(25.7),v(27.0));});
 TR=[[v(1.8),'blur'],[v(4.2),'zoom'],[v(5.8),'flash'],[v(6.85),'blur',0.25],[v(8.0),'whipL'],[v(11.6),'whipU'],[v(13.9),'whipL'],[v(17.1),'blur'],[v(21.0),'blur',0.25],[v(23.8),'flash'],[v(25.5),'zoom']];
 function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),type,g});
   add(0.0,'alarm',0.9);add(v(0.35),'swell',0.7);add(v(0.62),'shimmer',0.7);
