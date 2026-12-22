@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
-<script>const V0=0.5,DUR=26.3;</script>
+<script>const V0=0.5,DUR=26.75;</script>
 <script src="core.js"></script>
 <script>
 // V3 · "Todos hablan"
-const NT={todos:3.52,hablan:3.88,conoce:20.56,detalles:21.13,link:22.66}; // — blueprint, dark navy + gold lines
+const NT={com:18.21,todos:3.52,hablan:3.88,conoce:21.01,detalles:21.58,link:23.11};WARP=[[0,0],[20.3,20.3],[20.4,20.85]]; // — blueprint, dark navy + gold lines
 LEGAL=[v(5.2),v(18.15)];
 function bgBlue(){const g=ctx.createRadialGradient(W/2,H*0.45,0,W/2,H*0.45,H*0.8);g.addColorStop(0,'#0f1a24');g.addColorStop(1,'#030507');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
 function grid(t,a=1){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(120,170,210,0.08)';ctx.lineWidth=1;const o=(t*12)%60;ctx.beginPath();for(let x=-60+o;x<W+60;x+=60){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=-60+o;y<H+60;y+=60){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
@@ -84,7 +84,7 @@ scene(v(16.6),v(18.15),t=>{const k=pr(t,v(16.6),v(18.15));photo('tower_night',le
   wire(1,W/2,H*0.84,H*0.34,0.35*(1-eio(pr(t,v(16.6),v(17.4)))));westgateLogo(W/2,H*0.22,780,t,v(16.7),v(17.55))});
 // S8 backed by Realty ONE Group
 scene(v(18.15),v(20.4),t=>{bgBlue();grid(t,0.4);dust(t,0.5);
-  riseLine([['con',CREAM,300],['el',CREAM,300],['respaldo',CREAM,800],['de',CREAM,300]],W/2,H*0.38,88,t,v(18.15),0.09);
+  riseLine([['comercializado',CREAM,800],['por',CREAM,300]],W/2,H*0.38,88,t,vn(NT.com),0.09);
   rogLogo(W/2,H*0.45,860,t,v(18.95),v(19.5));
   });
 // S9 CTA
