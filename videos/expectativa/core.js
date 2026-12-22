@@ -7,7 +7,7 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,pr=(t,a,
 const eo=x=>1-Math.pow(1-x,3),eo5=x=>1-Math.pow(1-x,5),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const eback=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const eel=x=>x<=0?0:x>=1?1:Math.pow(2,-10*x)*Math.sin((x*10-0.75)*2.0944)+1; // elastic bounce
-const v=s=>s+V0;
+let WARP=null;function warpT(s){if(!WARP)return s;if(s<=WARP[0][0])return s+(WARP[0][1]-WARP[0][0]);for(let i=1;i<WARP.length;i++){if(s<=WARP[i][0]){const [a0,b0]=WARP[i-1],[a1,b1]=WARP[i];return b0+(s-a0)*(b1-b0)/(a1-a0)}}const L=WARP[WARP.length-1];return s+(L[1]-L[0])}const v=s=>warpT(s)+V0;const vn=s=>s+V0;
 function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 const IM={},G={};
 function load(n,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IM[n]=i;r()};i.onerror=()=>{console.error('img '+src);r()};i.src=src})}

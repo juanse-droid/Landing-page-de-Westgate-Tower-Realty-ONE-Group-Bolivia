@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
-<script>const V0=0.5,DUR=26.2;</script>
+<script>const V0=0.5,DUR=26.3;</script>
 <script src="core.js"></script>
 <script>
-// V3 · "Misterio" — blueprint, dark navy + gold lines
+// V3 · "Todos hablan"
+const NT={todos:3.52,hablan:3.88,conoce:20.56,detalles:21.13,link:22.66}; // — blueprint, dark navy + gold lines
 LEGAL=[v(5.2),v(18.15)];
 function bgBlue(){const g=ctx.createRadialGradient(W/2,H*0.45,0,W/2,H*0.45,H*0.8);g.addColorStop(0,'#0f1a24');g.addColorStop(1,'#030507');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
 function grid(t,a=1){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(120,170,210,0.08)';ctx.lineWidth=1;const o=(t*12)%60;ctx.beginPath();for(let x=-60+o;x<W+60;x+=60){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=-60+o;y<H+60;y+=60){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
@@ -31,14 +32,15 @@ scene(0,v(3.4),t=>{bgBlue();grid(t);const k=eio(pr(t,v(0.7),v(3.2)));wire(k,W/2,
   riseLine([['lo',CREAM,300],['que',CREAM,300],['se',CREAM,300],['está',CREAM,300]],W/2,H*0.1+110,72,t,v(0.5),0.06);
   riseLine([['construyendo?',GOLD,'italic 500',SERIF]],W/2,H*0.1+215,104,t,v(1.1),0.1);
   popIn(t,v(1.8),W/2,H*0.91,()=>{glass(W/2-330,H*0.91-58,660,116,58,{fill:'rgba(8,14,20,0.6)'});icon('pin',W/2-290,H*0.91-28,56,GOLD,3);txt('Frente a la Fexpocruz',W/2-220,H*0.91+15,40,'#fff',600,'left',-0.01)},{dy:80})});
-// S2 few people know
+// S2 everyone is talking about it (chat buzz)
+const BUZZ=[['¿Viste la torre nueva frente a la Fexpocruz?',0,-1],['¡Sí! Está increíble.',0.35,1],['Quiero saber más 👀'.replace(' 👀',''),0.7,-1]];
 scene(v(3.4),v(5.2),t=>{bgBlue();grid(t,0.7);
-  riseLine([['Pocos',CREAM,800],['lo',CREAM,300],['saben',CREAM,300]],W/2,H*0.17,104,t,v(3.5),0.12);
-  riseLine([['todavía.',GOLD,'italic 500',SERIF]],W/2,H*0.17+140,130,t,v(4.38),0.1);
-  popIn(t,v(3.55),W/2,H*0.56,()=>{const x=W/2-330,y=H*0.56-330;glass(x,y,660,660,44,{fill:'rgba(10,16,22,0.7)'});
-    txt('PROYECTO',x+60,y+100,28,GOLDL,700,'left',0.24);txt('W · Santa Cruz',x+60,y+150,40,'#fff',700,'left',-0.01);
-    for(let i=0;i<7;i++){const w=[480,380,520,300,460,420,250][i];const kk=eo5(pr(t,v(3.7)+i*0.07,v(4.0)+i*0.07));ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(x+60,y+210+i*52,w,18);ctx.fillStyle='#050608';ctx.fillRect(x+60,y+204+i*52,w*kk,30)}
-    const lk=eback(pr(t,v(4.1),v(4.45)));if(lk>0){ctx.save();ctx.translate(x+560,y+110);ctx.scale(lk,lk);ctx.fillStyle='rgba(217,178,106,0.18)';ctx.beginPath();ctx.arc(0,0,52,0,7);ctx.fill();icon('lock',-30,-32,60,GOLD,3);ctx.restore()}},{dy:120,from:0.85})});
+  riseLine([['Todos',CREAM,800]],W/2,H*0.15,120,t,vn(NT.todos),0.1);riseLine([['hablan',CREAM,300],['de',CREAM,300],['ella.',GOLD,'italic 500',SERIF]],W/2,H*0.15+140,104,t,vn(NT.hablan),0.1);
+  BUZZ.forEach(([m,dt,side],i)=>{const t0=vn(NT.todos)+0.05+dt;const k=eback(pr(t,t0,t0+0.45));if(k<=0)return;ctx.save();ctx.font=`500 40px ${SANS}`;const w=Math.min(800,ctx.measureText(m).width+80),h=104;const x=side<0?110:W-110-w,y=H*0.42+i*150;
+    ctx.globalAlpha=cl(k*2);ctx.translate(side<0?x:x+w,y+h);ctx.scale(k,k);ctx.translate(-(side<0?x:x+w),-(y+h));
+    glass(x,y,w,h,40,{fill:side<0?'rgba(10,16,22,0.7)':'rgba(217,178,106,0.85)',sh:30,shy:10});txt(m,x+40,y+66,40,side<0?'#fff':'#16110a',500,'left',-0.01);ctx.restore()});
+  // typing dots
+  const td=pr(t,vn(NT.todos)+1.1,vn(NT.todos)+2.2);if(td>0&&td<1){const y=H*0.42+3*150;glass(110,y,170,90,40,{fill:'rgba(10,16,22,0.7)',sh:20,shy:8});for(let d=0;d<3;d++){const b=Math.sin(t*10-d*0.8)*0.5+0.5;ctx.fillStyle=`rgba(243,221,170,${0.4+0.6*b})`;ctx.beginPath();ctx.arc(165+d*30,y+45-b*6,8,0,7);ctx.fill()}}});
 // S3 a design tower: blueprint -> render scan
 scene(v(5.2),v(6.95),t=>{const k=pr(t,v(5.2),v(6.95));const sc=eio(pr(t,v(5.35),v(6.4)));const yS=H*sc;
   bgBlue();grid(t);wire(1,W/2,H*0.84,H*0.34);
@@ -88,20 +90,20 @@ scene(v(18.15),v(20.4),t=>{bgBlue();grid(t,0.4);dust(t,0.5);
 // S9 CTA
 scene(v(20.4),DUR,t=>{bgBlue();grid(t,0.5);photo('tower_night',1.35,.5,.3,0,0,0.18,20);dust(t,0.45);
   westgateLogo(W/2,H*0.08,360,t,v(20.4)-3,-9);
-  riseLine([['Enterate',CREAM,800]],W/2,H*0.36,128,t,v(20.5),0.1);riseLine([['antes',GOLD,'italic 500',SERIF],['que',GOLD,'italic 500',SERIF],['nadie…',GOLD,'italic 500',SERIF]],W/2,H*0.36+150,112,t,v(21.2),0.1);
-  ctaButton('Ver en el link',H*0.6,t,v(22.3),{tap:v(23.5)});
+  riseLine([['Conocé',CREAM,800]],W/2,H*0.36,128,t,vn(NT.conoce),0.1);riseLine([['todos',GOLD,'italic 500',SERIF],['los',GOLD,'italic 500',SERIF],['detalles…',GOLD,'italic 500',SERIF]],W/2,H*0.36+150,112,t,vn(NT.detalles),0.1);
+  ctaButton('Ver en el link',H*0.6,t,vn(NT.link)-0.2,{tap:vn(NT.link)+0.9});
   rogLogo(W/2,H*0.8,520,t,v(20.6),v(21.8));});
 TR=[[v(3.4),'blur'],[v(5.2),'flash'],[v(6.95),'zoom'],[v(9.9),'whipU'],[v(13.5),'blur'],[v(16.6),'flash'],[v(18.15),'blur'],[v(20.4),'zoom']];
 function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),type,g});
   add(0.05,'swell',0.6);add(v(0.0),'pop',0.4);
   for(let i=0;i<FL;i++)add(v(0.7)+(v(3.2)-v(0.7))*eio((i+0.5)/FL)*0.98,'tick',0.5);add(v(0.7),'scan',0.8);add(v(1.8),'notif',0.9);
   TR.forEach(([w,ty])=>add(w-0.14,ty==='flash'?'swish':'whoosh',ty==='blur'?0.45:0.85));
-  add(v(3.55),'card',0.8);for(let i=0;i<7;i++)add(v(3.7)+i*0.07,'key',0.6);add(v(4.1),'lock',1.0);add(v(4.38),'shimmer',0.6);
+  BUZZ.forEach(b=>add(vn(NT.todos)+0.05+b[1],'notif',0.7));for(let i=0;i<3;i++)add(vn(NT.todos)+1.2+i*0.3,'tick',0.3);add(vn(NT.hablan)+0.4,'shimmer',0.5);
   add(v(5.35),'scan',1.0);add(v(6.0),'shimmer',0.6);add(v(7.5),'rise',0.8);add(v(8.9),'ok',0.6);
   add(v(10.0),'pop',0.7);add(v(11.6),'toggle',1.0);add(v(12.5),'shimmer',0.5);
   for(let i=0;i<12;i++)add(v(13.6)+i*0.035,'tick',0.35);add(v(14.6),'swish',0.5);add(v(15.25),'click',1.0);add(v(15.3),'ok',0.9);add(v(15.25),'rise',0.6);
   add(v(16.7),'boom',1.0);add(v(17.55),'shimmer',0.9);add(v(18.95),'sparkle',0.9);add(v(19.5),'shimmer',0.7);
-  add(v(22.3),'pop',0.9);add(v(23.5),'click',1.0);add(v(23.52),'ok',0.6);
+  add(vn(NT.link)-0.2,'pop',0.9);add(vn(NT.link)+0.9,'click',1.0);add(vn(NT.link)+0.92,'ok',0.6);
   return {dur:DUR,events:ev.sort((a,b)=>a.t-b.t)}}
 window.events=events;
 window.ready=boot(['facade_dusk','night','liv80','tower_night']);

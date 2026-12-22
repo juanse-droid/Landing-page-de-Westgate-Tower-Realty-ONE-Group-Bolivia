@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
-<script>const V0=0.5,DUR=31.0;</script>
+<script>const V0=0.5,DUR=31.5;</script>
 <script src="core.js"></script>
 <script>
-// V2 · "Despertar" — dawn light, soft cinematic
+// V2 · "Despertar"
+const NT={pedi:25.68,present:26.12,exclus:26.75,link:27.9}; // — dawn light, soft cinematic
 LEGAL=[v(1.8),v(25.5)];
 function timeChip(label,sub,ic,cx,cy,t,t0,o={}){popIn(t,t0,cx,cy,()=>{const w=o.w||560,h=150;glass(cx-w/2,cy-h/2,w,h,48,{fill:'rgba(16,14,12,0.5)'});
   ctx.fillStyle='rgba(217,178,106,0.18)';ctx.beginPath();ctx.arc(cx-w/2+80,cy,46,0,7);ctx.fill();icon(ic,cx-w/2+80-26,cy-26,52,GOLDL,3.2);
@@ -71,8 +72,8 @@ scene(v(23.8),v(25.5),t=>{const k=pr(t,v(23.8),v(25.5));photo('aerial',lerp(1.18
 // S12 CTA
 scene(v(25.5),DUR,t=>{bgInk('#17120c','#030303');photo('aerial',1.35,.5,.3,0,0,0.25,20);dust(t,0.45);leak(W/2,H*0.3,700,0.2,'255,200,150');
   westgateLogo(W/2,H*0.08,360,t,v(25.5)-3,-9);
-  riseLine([['Pedí',CREAM,800],['tu',CREAM,300]],W/2,H*0.36,120,t,v(25.6),0.1);riseLine([['visita',GOLDL,'italic 500',SERIF],['privada',GOLDL,'italic 500',SERIF]],W/2,H*0.36+150,120,t,v(26.1),0.12);
-  ctaButton('Agendar en el link',H*0.6,t,v(27.2),{tap:v(28.5)});
+  riseLine([['Pedí',CREAM,800],['tu',CREAM,300]],W/2,H*0.33,116,t,vn(NT.pedi),0.1);riseLine([['presentación',GOLDL,'italic 500',SERIF]],W/2,H*0.33+140,118,t,vn(NT.present),0.1);riseLine([['exclusiva',GOLDL,'italic 500',SERIF]],W/2,H*0.33+260,118,t,vn(NT.exclus),0.1);
+  ctaButton('Agendar en el link',H*0.62,t,vn(NT.link)-0.2,{tap:vn(NT.link)+0.9});
   rogLogo(W/2,H*0.8,520,t,v(25.7),v(27.0));});
 TR=[[v(1.8),'blur'],[v(4.2),'zoom'],[v(5.8),'flash'],[v(6.85),'blur',0.25],[v(8.0),'whipL'],[v(11.6),'whipU'],[v(13.9),'whipL'],[v(17.1),'blur'],[v(21.0),'blur',0.25],[v(23.8),'flash'],[v(25.5),'zoom']];
 function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),type,g});
@@ -83,7 +84,7 @@ function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),t
   add(v(14.4),'notif',0.9);add(v(15.65),'swish',0.5);add(v(15.75),'pop',0.8);add(v(17.3),'notif',0.7);
   for(let i=0;i<14;i++)add(v(19.0)+i*0.065,'twinkle',0.55);add(v(19.0),'rise',0.7);add(v(19.75),'shimmer',0.7);
   add(v(21.1),'dream',1.0);add(v(22.9),'boom',0.9);add(v(23.3),'shimmer',0.6);
-  add(v(23.95),'boom',1.0);add(v(24.9),'shimmer',0.9);add(v(25.7),'sparkle',0.8);add(v(27.0),'shimmer',0.6);add(v(27.2),'pop',0.9);add(v(28.5),'click',1.0);add(v(28.52),'ok',0.6);
+  add(v(23.95),'boom',1.0);add(v(24.9),'shimmer',0.9);add(v(25.7),'sparkle',0.8);add(v(27.0),'shimmer',0.6);add(vn(NT.link)-0.2,'pop',0.9);add(vn(NT.link)+0.9,'click',1.0);add(vn(NT.link)+0.92,'ok',0.6);
   return {dur:DUR,events:ev.sort((a,b)=>a.t-b.t)}}
 window.events=events;
 window.ready=boot(['bed80a','night','liv80','pool','cowork','tower_night','aerial']);

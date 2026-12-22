@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
-<script>const V0=0.5,DUR=32.2;</script>
+<script>const V0=0.5,DUR=31.3;</script>
 <script src="core.js"></script>
 <script>
-// V1 · "Aguinaldo" — warm gold, UI-driven
+// V1 · "Aguinaldo"
+const NT={sino:3.36,se:4.15};WARP=[[0,0],[0.72,0.62],[2.0,1.74],[2.68,2.5],[3.56,3.36],[5.84,4.92],[6.06,5.15]]; // — warm gold, UI-driven
 LEGAL=[v(11.3),v(26.75)];
 // S1 notification + "aguinaldo…"
 scene(0,v(2.0),t=>{bgInk('#1a1610','#050505');dust(t,0.55);leak(W*0.5,H*0.2,900,0.18);
@@ -21,8 +22,9 @@ scene(v(2.0),v(5.9),t=>{bgInk('#18130d','#050505');dust(t,0.5);
     const ang=Math.atan2(g[1]-60,g[0]||1);const fx=g[0]+Math.cos(ang)*900*fly,fy=g[1]+Math.sin(ang)*900*fly-fly*300;const bob=Math.sin(t*3+i)*10;
     ctx.save();ctx.globalAlpha=cl(k)*(1-fly);ctx.translate(W/2+fx,H*0.47+fy+bob);ctx.rotate((g[2]+fly*90*(i%2?1:-1))*Math.PI/180);ctx.scale(k*(1-fly*0.5),k*(1-fly*0.5));if(fly>0)ctx.filter=`blur(${fly*16}px)`;
     glass(-90,-90,180,180,40,{sh:30,shy:12});icon('gift',-48,-52,96,GOLDL,3);ctx.restore()});
-  riseLine([['sino',CREAM,300],['en',CREAM,300],['algo',CREAM,800],['que',CREAM,300],['dure',CREAM,800]],W/2,H*0.43,84,t,v(3.56),0.1);
-  lightBar('para siempre',H*0.58,t,v(4.85),v(5.65),{size:92})});
+  riseLine([['sino',CREAM,300],['en',CREAM,300],['algo',CREAM,800],['que',CREAM,300]],W/2,H*0.43,84,t,vn(NT.sino),0.1);
+  lightBar('se valorice',H*0.58,t,vn(NT.se),vn(NT.se)+1.0,{size:100});
+  {const k=eo5(pr(t,vn(NT.se)+0.2,vn(NT.se)+0.9));if(k>0){ctx.save();ctx.globalAlpha=k;ctx.strokeStyle=GOLDL;ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='rgba(217,178,106,0.8)';ctx.shadowBlur=20;ctx.beginPath();const pts=[[200,1560],[380,1500],[520,1530],[700,1410],[880,1320]];ctx.moveTo(pts[0][0],pts[0][1]);const n=(pts.length-1)*k;for(let i=1;i<pts.length;i++){if(i<=n)ctx.lineTo(pts[i][0],pts[i][1]);else{const f=n-(i-1);if(f>0)ctx.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f));break}}ctx.stroke();ctx.restore()}}});
 // S3 every year: "el próximo"
 const YEARS=['2023','2024','2025'];
 function yearCard(yr,cx,cy,sc,a,glow=0,label='DICIEMBRE'){if(glow>0){ctx.save();ctx.globalAlpha=a;leak(cx,cy,560,0.3*glow*Math.min(1,sc[0]),'240,200,120');ctx.restore()}ctx.save();ctx.globalAlpha=a;ctx.translate(cx,cy);ctx.scale(sc[0],sc[1]);
@@ -94,7 +96,7 @@ TR=[[v(2.0),'blur'],[v(5.9),'whipU'],[v(8.6),'flash'],[v(11.3),'zoom'],[v(12.75)
 function events(){const ev=[];const add=(t,type,g=1)=>ev.push({t:+t.toFixed(3),type,g});
   add(0.05,'swell',0.6);add(v(0.45),'notif',1.0);add(v(1.0),'ok',0.9);add(v(0.72),'shimmer',0.6);
   TR.forEach(([w,ty])=>add(w-0.14,ty==='zoom'?'whoosh':ty==='flash'?'swish':'whoosh',ty==='blur'?0.5:0.85));
-  GIFTS.forEach((g,i)=>add(v(2.1)+i*0.09,'pop',0.55));add(v(3.3),'swish',0.9);add(v(4.85),'rise',0.8);add(v(5.0),'shimmer',0.7);
+  GIFTS.forEach((g,i)=>add(v(2.1)+i*0.09,'pop',0.55));add(v(3.3),'swish',0.9);add(vn(NT.se),'rise',0.8);add(vn(NT.se)+0.2,'shimmer',0.7);
   add(v(6.16),'flip',1);add(v(6.6),'flip',1);add(v(7.05),'flip',1);add(v(7.52),'stamp',1.0);
   add(v(9.3),'boom',0.8);add(v(9.4),'sparkle',0.8);add(v(9.6),'sparkle',0.6);add(v(10.4),'rise',0.8);
   add(v(11.45),'drop',0.9);add(v(11.95),'pop',0.6);add(v(13.3),'scan',0.9);add(v(13.8),'shimmer',0.8);add(v(15.4),'boom',0.6);
